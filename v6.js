@@ -10,7 +10,7 @@ function filterModules(){
  $('#moduleList').innerHTML=modules.map((name,i)=>{
   const j=core.findLastIndex(start=>i>=start)
   if((group>=0 && group!==j)||!found.items.includes(catalog[i]))return ''
-  return row(icon(['clipboard-list','file-chart-line','activity','database'][j])+name,'m'+i)
+  return row(icon(moduleIcons[i])+name,'m'+i)
  }).join('')
  const n=$('#moduleList').childElementCount
  $('#empty6').hidden=n>0
