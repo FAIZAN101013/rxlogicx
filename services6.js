@@ -8,15 +8,17 @@ const symbols=['heart-pulse','paw-print','stethoscope','droplet','package-check'
 const core=[0,4,9,13], mapping=[0,0,1,9,6,11,3,4]
 const icon=n=>'<i aria-hidden="true">'+icons[n]+'</i>'
 const slug=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+// V3 to V5 have their own copies of the inner pages, such as pv-reports-v4.html.
+const page=(name,hash='')=>name+(document.body.dataset.pages||'')+'.html'+hash
 // Pages that exist. Everything else in the module and domain lists opens its entry on an overview page.
 function pageFor(key){
  const i=+key.slice(1)
- if(/^m\d+$/.test(key))return [0,4,9].includes(i)?slug(modules[i])+'.html':'platform.html#'+slug(modules[i])
- if(/^d\d+$/.test(key))return 'solutions.html#'+slug(domains[i])
+ if(/^m\d+$/.test(key))return [0,4,9].includes(i)?page(slug(modules[i])):page('platform','#'+slug(modules[i]))
+ if(/^d\d+$/.test(key))return page('solutions','#'+slug(domains[i]))
 }
 const btn=(label,action,cl='')=>{
- const page=pageFor(action)
- return page?'<a class="'+cl+'" href="'+page+'">'+label+'</a>':'<button class="'+cl+'" data-open="'+action+'">'+label+'</button>'
+ const link=pageFor(action)
+ return link?'<a class="'+cl+'" href="'+link+'">'+label+'</a>':'<button class="'+cl+'" data-open="'+action+'">'+label+'</button>'
 }
 const row=(label,action)=>btn(label+icon('arrow-up-right'),action,'row')
 const list=(arr,key,start=0)=>arr.map((x,i)=>btn(x,key+(i+start))).join('')
@@ -24,7 +26,7 @@ const dialog=$('dialog'), panel=$('#panel'), drop=$('#dropdown')
 document.querySelectorAll('[data-i]').forEach(i=>{i.innerHTML=icons[i.dataset.i];i.ariaHidden='true'})
 const products=groups.map((x,i)=>'<div><strong>'+x+'</strong>'+list(modules.slice(core[i],core[i+1]),'m',core[i])+'</div>').join('')
 const live='https://rxlogix.com/'
-const intro6=(text,label,page)=>'<p class="intro6">'+text+'</p>'+(page?'<a class="overview6" href="'+page+'">'+label+icon('arrow-right')+'</a>':'')
+const intro6=(text,label,name)=>'<p class="intro6">'+text+'</p>'+(name?'<a class="overview6" href="'+page(name)+'">'+label+icon('arrow-right')+'</a>':'')
 const item6=(label,note,url)=>url?'<a href="'+live+url+'"><span>'+label+icon('arrow-up-right')+'<small>'+note+'</small></span></a>':''
 const about6={
  platform:'Software for managing safety cases, preparing reports and detecting signals.',
@@ -39,14 +41,14 @@ const resources=item6('Webinars','Past and upcoming product sessions','webinars/
 const company=btn('About RxLogix','about')+'<a href="'+live+'">Visit RxLogix '+icon('arrow-up-right')+'</a>'
 const languages='<a href="#main" aria-current="true">English</a><span lang="ja">日本語（準備中）</span>'
 const menus={
- platform:intro6(about6.platform,'Platform overview','platform.html')+products,
- solutions:intro6(about6.solutions,'All solutions','solutions.html')+list(domains,'d'),
+ platform:intro6(about6.platform,'Platform overview','platform')+products,
+ solutions:intro6(about6.solutions,'All solutions','solutions')+list(domains,'d'),
  interact:intro6(about6.interact)+resources,
  company,
  language:languages,
- mobile:'<div>'+btn('Search','search')+'<a href="pvone-ai.html">PVOne.AI</a><a href="request-a-demo.html">Request a Demo</a></div>'+
-  '<h2>Platform</h2>'+intro6(about6.platform,'Platform overview','platform.html')+products+
-  '<h2>Solutions</h2>'+intro6(about6.solutions,'All solutions','solutions.html')+list(domains,'d')+
+ mobile:'<div>'+btn('Search','search')+'<a href="'+page('pvone-ai')+'">PVOne.AI</a><a href="'+page('request-a-demo')+'">Request a Demo</a></div>'+
+  '<h2>Platform</h2>'+intro6(about6.platform,'Platform overview','platform')+products+
+  '<h2>Solutions</h2>'+intro6(about6.solutions,'All solutions','solutions')+list(domains,'d')+
   '<h2>Interact</h2>'+intro6(about6.interact)+resources+
   '<h2>Company</h2>'+company+'<div>'+languages+'</div>'
 }
@@ -58,7 +60,7 @@ const plain=text=>text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const catalog=[
  ...modules.map((name,i)=>({name,words:(aliases[i]||'')+' '+groups[core.findLastIndex(start=>i>=start)],text:info[i],action:'m'+i})),
  ...domains.map((name,i)=>({name,words:'',text:'',action:'d'+i})),
- {name:'PVOne.AI',words:'ai artificial intelligence',text:'',href:'pvone-ai.html'},
+ {name:'PVOne.AI',words:'ai artificial intelligence',text:'',href:page('pvone-ai')},
  {name:'Webinars',words:'recordings',text:'',href:live+'webinars/'},
  {name:'Case Studies',words:'customer stories',text:'',href:live+'case-study/'},
  {name:'Events',words:'conferences',text:'',href:live+'events/'},
@@ -109,7 +111,7 @@ document.addEventListener('keydown',e=>{
   if(at===trigger&&!e.shiftKey)next=items[0]
   else if(at===items[0]&&e.shiftKey)next=trigger
   else if(at===items.at(-1)&&!e.shiftKey){
-   const bar=[...document.querySelectorAll('.bar a,.bar button')].filter(x=>x.offsetParent)
+   const bar=[...document.querySelectorAll('header a,header button')].filter(x=>x.offsetParent&&!drop.contains(x))
    next=bar[bar.indexOf(trigger)+1]
    closeMenu()
   }
@@ -146,7 +148,7 @@ const needed6={
 }
 function openPanel(key){
  if(needed6[key])return show(needed6[key][0],needed6[key][1])
- if(key==='about')return show('About RxLogix','<p>RxLogix develops software for drug safety teams. Its platform connects case management, reporting and signal review.</p>'+'<a class="row" href="platform.html">Explore the platform'+icon('arrow-up-right')+'</a>')
+ if(key==='about')return show('About RxLogix','<p>RxLogix develops software for drug safety teams. Its platform connects case management, reporting and signal review.</p>'+'<a class="row" href="'+page('platform')+'">Explore the platform'+icon('arrow-up-right')+'</a>')
  if(key==='privacy')return show('Demo privacy','<p>This prototype does not save or send form entries. Use fictional details only. External links open the RxLogix website.</p>')
  if(key==='search'){
   show('Search RxLogix','<label>Product, task or domain<input type="search" autofocus autocomplete="off" spellcheck="false" maxlength="80"></label><p id="near" role="status"></p><div id="results"></div>')
@@ -154,7 +156,7 @@ function openPanel(key){
   input.oninput=()=>{
    const found=findItems(input.value,catalog)
    $('#near').textContent=!found.items.length?'No matches. Try a task like “prepare reports”.':found.near?'No exact match. Did you mean '+found.items.map(x=>x.name).join(' or ')+'?':input.value.trim()?found.items.length+(found.items.length===1?' result':' results'):''
-   $('#results').innerHTML=found.items.map(x=>x.action?row(x.name,x.action):'<a class="row" href="'+x.href+'">'+x.name+icon('arrow-up-right')+'</a>').join('')||'<a class="row" href="platform.html#modules">Browse all 14 modules'+icon('arrow-up-right')+'</a>'
+   $('#results').innerHTML=found.items.map(x=>x.action?row(x.name,x.action):'<a class="row" href="'+x.href+'">'+x.name+icon('arrow-up-right')+'</a>').join('')||'<a class="row" href="'+page('platform','#modules')+'">Browse all 14 modules'+icon('arrow-up-right')+'</a>'
   }
   input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim()){e.preventDefault();$('#results').firstElementChild.click()}}
   input.oninput();input.focus()

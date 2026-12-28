@@ -48,8 +48,8 @@ p{color:var(--muted);font-weight:500;font-size:clamp(17px,1.4vw,21px);margin:24p
 h2{font-size:clamp(36px,4vw,64px);letter-spacing:-.05em;font-weight:620;line-height:1.12}
 .split{display:grid;grid-template-columns:4fr 5fr;gap:8%;align-items:center}
 #platform .split,#domains{margin-top:52px}
-#tasks button,.row{display:flex;justify-content:space-between;width:100%;text-align:left;padding:20px 0;border-bottom:1px solid var(--line);font-weight:650}
-#tasks button{font-size:24px}
+#tasks :is(button,a),.row{display:flex;justify-content:space-between;width:100%;text-align:left;padding:20px 0;border-bottom:1px solid var(--line);font-weight:650}
+#tasks :is(button,a){font-size:24px}
 small{display:block;font-size:14px;color:var(--muted);font-weight:500}
 [aria-pressed=true],.link{color:#bd4103}
 .link{margin-top:24px}

@@ -103,7 +103,7 @@ if($('#demo6')){
   if(wrong.length)return wrong[0].focus()
   const text=name=>form.elements[name].value&&form.elements[name].selectedOptions[0].text
   const product=text('product')||'The whole platform',domain=text('domain')
-  $('#demo6').innerHTML='<div class="done6"><h2 tabindex="-1">Your request is ready</h2><dl><div><dt>Demo</dt><dd></dd></div>'+(domain?'<div><dt>Field</dt><dd></dd></div>':'')+'</dl><p>This is a prototype, so no request was sent and nothing was saved.</p><a class="cta" href="platform.html">Back to the platform'+icon('arrow-right')+'</a></div>'
+  $('#demo6').innerHTML='<div class="done6"><h2 tabindex="-1">Your request is ready</h2><dl><div><dt>Demo</dt><dd></dd></div>'+(domain?'<div><dt>Field</dt><dd></dd></div>':'')+'</dl><p>This is a prototype, so no request was sent and nothing was saved.</p><a class="cta" href="'+page('platform')+'">Back to the platform'+icon('arrow-right')+'</a></div>'
   const values=$('#demo6').querySelectorAll('dd');values[0].textContent=product;if(domain)values[1].textContent=domain
   $('#demo6 h2').focus();scrollTo(0,0)
  }

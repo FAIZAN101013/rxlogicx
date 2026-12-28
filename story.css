@@ -16,15 +16,15 @@ header :is(button,a):hover,.cinema :is(button,a):hover,footer :is(button,a):hove
 .opening{padding:clamp(64px,6vw,112px) 0;flex:1;display:flex;flex-direction:column;justify-content:center}
 h1{font-size:clamp(56px,6.1vw,96px);line-height:.98;letter-spacing:-.04em;font-weight:550}
 .opening p{font-size:clamp(17px,1.4vw,22px);color:#edf2ff;max-width:38ch;text-wrap:balance}
-.opening .actions button{gap:12px}
-.opening .actions button svg{width:26px;height:26px}
+.opening .actions :is(button,a){gap:12px}
+.opening .actions :is(button,a) svg{width:26px;height:26px}
 .shortcuts{display:flex;margin-bottom:0;border-top:1px solid #ffffff69}
-.shortcuts button{flex:1;justify-content:space-between;min-height:88px;padding-right:4%;font-size:clamp(16px,1.5vw,24px)}
-.shortcuts button+button{padding-left:4%;border-left:1px solid #ffffff69}
-.shortcuts button:last-child{padding-right:0}
+.shortcuts :is(button,a){flex:1;justify-content:space-between;min-height:88px;padding-right:4%;font-size:clamp(16px,1.5vw,24px)}
+.shortcuts :is(button,a)+:is(button,a){padding-left:4%;border-left:1px solid #ffffff69}
+.shortcuts :is(button,a):last-child{padding-right:0}
 .path,.navigator{display:grid;grid-template-columns:40% 1fr;gap:8%;padding-block:clamp(72px,9vw,144px)}
 .guide p{font-size:16px}
-#chapters button{width:100%;justify-content:start;gap:16px;font-size:18px;padding:20px 0;border-bottom:1px solid #bcc4d2}
+#chapters :is(button,a){width:100%;justify-content:start;gap:16px;font-size:18px;padding:20px 0;border-bottom:1px solid #bcc4d2}
 #chapters i{margin-left:auto}
 #chapters [aria-pressed=true],.explore{font-weight:700;color:var(--red)}
 #story{align-self:center}
@@ -46,10 +46,10 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-
 .cinema:before{background-size:auto 100%;background-position:right;height:64vw;inset:auto 0 75px;mask-image:linear-gradient(transparent,#000 23%,#000 77%,transparent)}
 .opening{padding:40px 0 59vw}h1{font-size:12vw}
 .opening p{font-size:16px;margin:20px 0}
-.actions{gap:12px}.actions .cta{padding:0 14px}.opening .actions button{font-size:14px;gap:4px}
-.shortcuts button{font-size:14px;padding:8px 4px;min-height:75px;flex-direction:column;justify-content:center;text-align:center}
-.shortcuts button+button{padding-left:4px}
+.actions{gap:12px}.actions .cta{padding:0 14px}.opening .actions :is(button,a){font-size:14px;gap:4px}
+.shortcuts :is(button,a){font-size:14px;padding:8px 4px;min-height:75px;flex-direction:column;justify-content:center;text-align:center}
+.shortcuts :is(button,a)+:is(button,a){padding-left:4px}
 .path,.navigator{display:block}#story{margin-top:40px}#advance{margin:8px 0;display:flex}
-#chapters button{padding:12px 0}.navigator h2{margin-bottom:24px}
+#chapters :is(button,a){padding:12px 0}.navigator h2{margin-bottom:24px}
 footer .wrap{flex-direction:column;align-items:start;gap:8px}}
 @media(prefers-reduced-motion:reduce){.cinema:before{animation:none}}

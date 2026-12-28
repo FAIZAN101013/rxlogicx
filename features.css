@@ -1,10 +1,10 @@
 /* V4 | photographic folio */
 .folio,.environment{width:min(89%,1480px);margin:100px auto}
-.folioHead,.turn,.questions4>div,.turn button{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.folioHead,.turn,.questions4>div,.turn :is(button,a){display:flex;align-items:center;justify-content:space-between;gap:16px}
 .folioHead{margin-bottom:32px}
-.turn button{border-radius:50%;border:1px solid var(--line);width:48px;height:48px;justify-content:center}
-.turn button:first-child svg{transform:rotate(180deg)}
-.turn button:hover{background:var(--ink);color:white}
+.turn :is(button,a){border-radius:50%;border:1px solid var(--line);width:48px;height:48px;justify-content:center}
+.turn :is(button,a):first-child svg{transform:rotate(180deg)}
+.turn :is(button,a):hover{background:var(--ink);color:white}
 .turn output{font-size:14px;font-variant-numeric:tabular-nums}
 .spread:not([hidden]){display:grid;grid-template-columns:54% 46%;background:#923414;color:#fff9ed}
 .spread img{height:100%;width:100%;object-fit:cover;max-height:620px;min-height:460px}
@@ -37,7 +37,7 @@
 .wiring>svg{width:100%;height:140px;stroke-width:2;fill:none;stroke:#bcc9d7}
 .wiring .trace{stroke:#c24909;stroke-width:3}
 .sources,.branches{display:grid;gap:28px}
-.sources span,.branches button,.hub{display:flex;align-items:center;gap:12px;justify-content:center;height:56px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+.sources span,.branches :is(button,a),.hub{display:flex;align-items:center;gap:12px;justify-content:center;height:56px;border:1px solid var(--line);border-radius:8px;font-size:16px}
 .hub{background:var(--ink);color:white;height:132px;flex-direction:column}
 .hub svg{width:32px;height:32px;color:#ff955b}
 .hub:hover{color:#ff955b}
@@ -102,9 +102,9 @@
 .lens5{background:#031334;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:72px max(6.5%,(100% - 1320px)/2);gap:6%}
 .lens5 p{color:#d9e3f7}
 .lensChoice{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
-.lensChoice button{padding:8px 16px;background:#1a3158;border-radius:24px}
+.lensChoice :is(button,a){padding:8px 16px;background:#1a3158;border-radius:24px}
 .lens5 [aria-pressed=true]{background:white;color:var(--ink)}
-.lens5 button:hover{color:#ffad9e}
+.lens5 :is(button,a):hover{color:#ffad9e}
 .lens5 [aria-pressed=true]:hover{color:var(--red)}
 .lens5 figure{margin:0;text-align:center}
 #constellation svg{width:100%;height:auto;max-height:340px}
@@ -129,7 +129,7 @@
 }
 @media(max-width:760px){
 .folio,.environment,.questions4,.network,.security3,.broadcast{margin-block:56px}
-.folioHead{gap:8px}.turn{gap:6px}.turn button{width:44px;height:44px}.turn output{font-size:12px}
+.folioHead{gap:8px}.turn{gap:6px}.turn :is(button,a){width:44px;height:44px}.turn output{font-size:12px}
 .spread:not([hidden]),.environment,.magazine>div,.rollout,.broadcast,.meterGrid,.columns41,.prepare5,.lens5{display:block}
 .spread img,.environment img{height:240px;min-height:0}
 .spread h3{font-size:40px;margin-top:28px}
@@ -140,7 +140,7 @@
 .wiring{display:flex;flex-direction:column;gap:16px}
 .wiring>svg{display:none}.network>p{margin-bottom:24px}
 .sources,.branches{display:flex;width:100%;gap:8px}
-.sources span,.branches button{flex:1;font-size:13px;gap:6px}
+.sources span,.branches :is(button,a){flex:1;font-size:13px;gap:6px}
 .hub{width:100%;height:72px;flex-direction:row}
 .records{padding:18px;margin-top:24px;font-size:14px}
 .broadcast article{margin-top:24px}

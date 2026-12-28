@@ -7,17 +7,17 @@ main,.mast{width:min(91%,1480px);margin:auto}
 .brand:active{transform:translateX(-50%)}
 .brand span,em{color:var(--rust)}
 em{font-weight:400;white-space:nowrap}
-.mast button:last-child,#feature{color:var(--rust);font-weight:600}
+.mast :is(button,a):last-child,#feature{color:var(--rust);font-weight:600}
 .edition{font-size:14px;padding-block:4px}
 .lead4{display:grid;grid-template-columns:52% 1fr;gap:5%;align-items:center;padding:28px 0 24px;animation:enter .5s ease-out}
 figure{margin:0}
 figure img{width:100%;height:clamp(360px,min(38vw,57svh),640px);object-fit:cover;object-position:65% center;display:block}
 figcaption{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-figcaption button[aria-label]{width:44px}
+figcaption :is(button,a)[aria-label]{width:44px}
 #back svg{transform:rotate(180deg)}
 h1{font-size:clamp(56px,5.8vw,96px);font-weight:410;line-height:1;letter-spacing:-.04em}
 article p{line-height:1.55;font-size:clamp(17px,1.4vw,22px);max-width:48ch}
-#feature{display:flex;margin:0;text-align:left}
+#feature{display:flex;justify-content:start;margin:0;text-align:left}
 #platform,#ai{border-top:1px solid var(--ink);padding:72px 0;display:grid;grid-template-columns:38% 1fr;gap:8%}
 summary{font:400 clamp(26px,3vw,52px) newsreader;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
 summary:after{content:'+'}details[open] summary:after{content:'−'}
@@ -31,7 +31,7 @@ html{scroll-padding-top:116px}
 #dropdown{max-height:calc(100dvh - 116px)}
 @media(max-width:950px){.lead4{grid-template-columns:50% 1fr;gap:4%}h1{font-size:6.6vw}.mast{height:88px}.brand{font-size:56px}}
 @media(max-width:720px){
-.mast{height:72px}.mast button{font-size:13px}.mast button:first-child{width:44px}.mast button span,.mast button:last-child i{display:none}
+.mast{height:72px}.mast :is(button,a){font-size:13px}.mast :is(button,a):first-child{width:44px}.mast :is(button,a) span,.mast :is(button,a):last-child i{display:none}
 .brand{font-size:34px;left:42%;padding-top:6px}
 .lead4,#platform,#ai{display:block;padding:16px 0 40px}figure img{height:62vw}figcaption{padding:0}h1{margin-top:28px;font-size:11vw;text-wrap:balance}
 #platform,#ai{padding-top:32px}h2{margin-bottom:24px}footer{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
@@ -39,7 +39,7 @@ html{scroll-padding-top:116px}
 }
 .edition{width:min(91%,1480px);margin:auto;border-bottom:1px solid var(--ink);font-size:15px}
 .edition nav{display:flex;gap:clamp(16px,3vw,56px)}
-.edition button{min-width:44px}
+.edition :is(button,a){min-width:44px}
 html{scroll-padding-top:150px}
 #dropdown{max-height:calc(100dvh - 146px)}
 .lead4 strong{display:block;color:var(--rust);margin-bottom:24px}
@@ -55,9 +55,9 @@ main>.numbers{border-top:3px double var(--ink);padding:8px 0}
 main>.numbers>*{gap:12px}
 .numbers b{font:500 36px/.9 newsreader;color:var(--rust)}
 #platform strong{display:block;font:500 clamp(22px,2vw,32px)/1.2 newsreader;margin-top:4px}
-#platform .numbers button{color:var(--rust);font-size:14px;border-bottom:1px solid var(--line)}
+#platform .numbers :is(button,a){color:var(--rust);font-size:14px;border-bottom:1px solid var(--line)}
 #platform .numbers strong{color:var(--ink)}
-#platform button:hover strong,summary:hover{color:var(--rust)}
+#platform :is(button,a):hover strong,summary:hover{color:var(--rust)}
 #index{margin-top:16px}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 ::selection{background:#fed9bf;color:var(--ink)}
@@ -105,13 +105,13 @@ figure img[src="report4.webp"]{object-position:50% 25%}
 #index summary{min-height:44px}
 /* The three tasks, on the first screen */
 .tasks41{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.tasks41 button{justify-content:space-between;padding:12px 24px;text-align:left;font:500 clamp(22px,1.9vw,32px)/1.15 newsreader}
-.tasks41 button:first-child{padding-left:0}
-.tasks41 button:last-child{padding-right:0}
-.tasks41 button+button{border-left:1px solid var(--line)}
+.tasks41 :is(button,a){justify-content:space-between;padding:12px 24px;text-align:left;font:500 clamp(22px,1.9vw,32px)/1.15 newsreader}
+.tasks41 :is(button,a):first-child{padding-left:0}
+.tasks41 :is(button,a):last-child{padding-right:0}
+.tasks41 :is(button,a)+:is(button,a){border-left:1px solid var(--line)}
 .tasks41 small{font:500 14px/1.4 public-sans;color:var(--rust);margin-top:2px}
 .tasks41 i{color:var(--rust)}
-.tasks41 button:hover{color:var(--rust)}
+.tasks41 :is(button,a):hover{color:var(--rust)}
 @media(min-width:1051px){
  .lead4{padding:22px 0 16px}
  .lead4 figure img{height:clamp(320px,min(34vw,48svh),640px)}
@@ -123,8 +123,8 @@ figure img[src="report4.webp"]{object-position:50% 25%}
 }
 @media(max-width:720px){
  .tasks41{grid-template-columns:1fr}
- .tasks41 button,.tasks41 button:is(:first-child,:last-child){padding:12px 0}
- .tasks41 button+button{border-left:0;border-top:1px solid var(--line)}
+ .tasks41 :is(button,a),.tasks41 :is(button,a):is(:first-child,:last-child){padding:12px 0}
+ .tasks41 :is(button,a)+:is(button,a){border-left:0;border-top:1px solid var(--line)}
  main>.numbers>*{font-size:15px}
 }
 .film-script summary{justify-content:flex-start}

@@ -11,7 +11,7 @@
   buttons[0].onclick()
  }
  function product(el,id){
-  el.dataset.open='m'+id
+  el.href=pageFor('m'+id)
   el.innerHTML='Explore '+modules[id]+icon('arrow-right')
  }
  let page=0

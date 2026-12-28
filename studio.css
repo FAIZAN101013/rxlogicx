@@ -4,7 +4,7 @@ header nav,.utility{display:grid;gap:6px;width:100%;font-weight:500}
 header nav>*{justify-content:space-between;padding:0 8px}
 nav svg{width:16px;opacity:.5}
 .utility{margin-top:auto}
-.utility button{justify-content:start}
+.utility :is(button,a){justify-content:start}
 .find{font-size:14px;color:#495467;background:#e3e8e3;padding:8px;border-radius:5px;width:100%}
 .cta{background:#ff955e;color:var(--ink);width:100%;height:48px;font-size:15px;border-radius:5px;padding:8px}
 #dropdown{left:100%;top:0;width:min(950px,calc(100vw - var(--rail)));max-height:100dvh}
@@ -14,10 +14,10 @@ main{margin-left:var(--rail);padding:clamp(32px,4vw,80px)}
 h1{font-size:clamp(38px,4.3vw,78px);font-weight:500;line-height:1.08;letter-spacing:-.04em}
 main h2{font-size:32px;letter-spacing:-.035em}
 main p{font-size:17px;color:var(--muted);margin:12px 0}
-main button:hover,main a:hover,.link,.textlink,.check button{color:var(--orange)}
+main :is(button,a):hover,main a:hover,.link,.textlink,.check :is(button,a){color:var(--orange)}
 .intro31 span{white-space:nowrap}
 .switch{display:flex;gap:32px;margin-top:48px;border-bottom:1px solid var(--line)}
-.switch button{color:var(--muted);padding:12px 0 16px;border-bottom:3px solid transparent}
+.switch :is(button,a){color:var(--muted);padding:12px 0 16px;border-bottom:3px solid transparent}
 .switch [aria-pressed=true]{color:var(--orange);border-color:var(--orange)}
 .instrument{padding:40px 0 48px;align-items:stretch;border-bottom:1px solid var(--line)}
 .paneltop,.chartlabel,.check{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -31,7 +31,7 @@ output{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .link{margin:12px 0 0}
 aside{border-left:1px solid var(--line);padding-left:12%;align-self:center}
 aside small{color:var(--muted);margin-bottom:16px}
-aside button{margin-top:16px;border:1px solid #64728a;border-radius:4px;padding:8px 14px}
+aside :is(button,a){margin-top:16px;border:1px solid #64728a;border-radius:4px;padding:8px 14px}
 #ai{padding:64px 0}
 blockquote{margin:28px 0;background:var(--paper);padding:32px;font-size:clamp(21px,2vw,36px)}
 footer{justify-content:space-between;border-top:1px solid #40516a;padding-bottom:0}
@@ -45,7 +45,7 @@ main{margin:0}.intro31 h1{font-size:5.2vw}}
 @media(max-width:760px){
 header .logo{font-size:24px}.cta i{display:none}header .cta{font-size:13px;padding:0 10px}header{gap:4px}
 main{padding:36px 5%}.intro31,.instrument{display:block}.intro31 h1{font-size:9vw}
-.switch{margin-top:24px;gap:12px}.switch button{font-size:14px;flex-direction:column;flex:1}
+.switch{margin-top:24px;gap:12px}.switch :is(button,a){font-size:14px;flex-direction:column;flex:1}
 aside{border:none;padding:24px 0 0}.instrument{padding:24px 0}
 .paneltop h2,aside h2{font-size:24px}.chartlabel{font-size:14px}output{white-space:nowrap;font-size:17px}
 .plot{font-size:20px}.check{align-items:start;flex-direction:column}blockquote{padding:16px}
@@ -54,10 +54,10 @@ footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 main[data-design="3.1"]{--line:#d6dcd7}
 [hidden],.compactFilm{display:none!important}
-main :is(.numbers,.preflight a),main .estimateLab #resetHours,.check button{color:var(--orange)}
+main :is(.numbers,.preflight a),main .estimateLab #resetHours,.check :is(button,a){color:var(--orange)}
 main .numbers{border-top:1px solid var(--line)}
 main .preflight label:has(:checked){color:var(--muted)}
-main .finish31 button{color:white}
+main .finish31 :is(button,a){color:white}
 main .explore31 select{background:white}
 .labLinks{background:var(--paper)}
 .estimateLab{padding:36px 0}
@@ -86,8 +86,8 @@ main .explore31 select{background:white}
 }
 @media(max-width:760px){
 .switch{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
-.switch button{padding:8px 0;line-height:1.2}
-.switch button[aria-pressed=true]{background:#fff1e7}
+.switch :is(button,a){padding:8px 0;line-height:1.2}
+.switch :is(button,a)[aria-pressed=true]{background:#fff1e7}
 .meterGrid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
 .meterGrid>div:first-child{grid-template-columns:1fr 80px}
 .meter{padding:20px}
@@ -100,13 +100,13 @@ main .explore31 select{background:white}
 main[data-design] .numbers{color:var(--orange)}
 .estimateLab p{max-width:84ch}
 .meterGrid{display:grid}
-.areas button{justify-content:start}
-.areas button i:first-child{color:var(--orange)}
-.areas button i:last-child{margin-left:auto}
+.areas :is(button,a){justify-content:start}
+.areas :is(button,a) i:first-child{color:var(--orange)}
+.areas :is(button,a) i:last-child{margin-left:auto}
 #ai{background:var(--paper);padding:clamp(20px,4vw,56px)}
 #ai blockquote{font-family:source-serif-4,serif;padding:0;max-width:33ch;font-size:clamp(26px,3vw,46px);line-height:1.25}
 .preflight label{border-bottom:1px solid var(--line)}
-main .finish31 button:hover{background:#862d06;color:white}
+main .finish31 :is(button,a):hover{background:#862d06;color:white}
 @media(max-width:1060px){
 .intro31{display:block}
 .intro31 h1{font-size:6.4vw}
@@ -115,7 +115,7 @@ main .finish31 button:hover{background:#862d06;color:white}
 @media(max-width:760px){
 .intro31 h1{font-size:8.1vw}
 .finish31{display:block}
-.finish31 button{margin-top:24px}
+.finish31 :is(button,a){margin-top:24px}
 .meterGrid{gap:16px}
 .estimateLab p{max-width:none}
 #units{gap:3px}
@@ -124,7 +124,7 @@ main .finish31 button:hover{background:#862d06;color:white}
 .intro31>div{font-size:14px;column-gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
-button,a,.extra i{transition:none}
+:is(button,a),a,.extra i{transition:none}
 }
 /* Shared panels in V3.1's studio green and orange */
 main[data-design="3.1"],body:has(main[data-design="3.1"]){--accent:#b73e08;--film-bg:#202d27;--film-accent:#ff955e}
@@ -132,8 +132,8 @@ body.v3 dialog{border-radius:8px}
 body.v3 dialog h2,body.v3 .menu-grid h2{font-weight:500;letter-spacing:-.035em}
 .estimateLab p strong{color:var(--ink)}
 .meterGrid label small{font-weight:500}
-#moduleList button{justify-content:flex-start;gap:12px}
-#moduleList button i:first-child{color:var(--orange)}
+#moduleList :is(button,a){justify-content:flex-start;gap:12px}
+#moduleList :is(button,a) i:first-child{color:var(--orange)}
 /* Photographs: the reviewer beside the review, the team beside training */
 .bench31{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch;margin-top:28px}
 .bench31 img,.labLinks>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}

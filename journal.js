@@ -9,7 +9,7 @@ function feature(i){
  $('figure img').src=img+'.webp';$('figure img').alt=alt
  $('#position').textContent=(selected+1)+' / 3';$('#caption').textContent=name
  $('#feature').innerHTML='Explore '+modules[id]+icon('arrow-up-right')
- $('#feature').dataset.open='m'+id
+ $('#feature').href=pageFor('m'+id)
 }
 $('#back').onclick=()=>feature(selected-1)
 $('#next').onclick=()=>feature(selected+1)

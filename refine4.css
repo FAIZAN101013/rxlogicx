@@ -4,10 +4,10 @@
 .v4 main h2{letter-spacing:-.04em;font-weight:430;line-height:1.08}
 .v4 p{font-weight:400;text-wrap:pretty}
 .v4 .gallery small{margin:8px 0 0;font-size:15px}
-.v4 .gallery button{gap:8px}
+.v4 .gallery :is(button,a){gap:8px}
 .v4 .gallery i{flex:none}
-.v4 .gallery button:before{background:linear-gradient(transparent 20%,#120d0833 43%,#120d08e6)}
-.v4 #tasks small,.v4 #domains button{font-size:16px}
+.v4 .gallery :is(button,a):before{background:linear-gradient(transparent 20%,#120d0833 43%,#120d08e6)}
+.v4 #tasks small,.v4 #domains :is(button,a){font-size:16px}
 .v4 .equation b,.v4 #leaf,.v4 #review{font-variant-numeric:tabular-nums}
 .v4 #ai{background:none;padding:0}
 .v4 #ai>div:first-child{padding:0;width:auto}
@@ -30,10 +30,10 @@
 .v4 .magazine span{color:var(--orange)}
 .v4 main :focus-visible,.v4 header :focus-visible{outline:3px solid var(--orange);outline-offset:4px;scroll-margin-block:12px}
 .v4 .spread :focus-visible,.v4 .dark :focus-visible{outline-color:white}
-.v4 .tools button:first-child{width:44px}
+.v4 .tools :is(button,a):first-child{width:44px}
 @media (prefers-reduced-motion:no-preference){
   .cover[data-enter]{animation:enter .45s ease-out}
-  .gallery button:hover{transform:translateY(-2px)}
+  .gallery :is(button,a):hover{transform:translateY(-2px)}
   .questions4 [data-issue] i{animation:enter .2s ease-out}
 }
 @media(min-width:761px){
@@ -58,7 +58,7 @@
   .magazine a:nth-child(n+2){font-size:21px;gap:8px}
 }
 @media(max-width:760px){
-  .v4 .gallery button:before{background:linear-gradient(90deg,#100c09dc,#100c0966 80%,#100c0922)}
+  .v4 .gallery :is(button,a):before{background:linear-gradient(90deg,#100c09dc,#100c0966 80%,#100c0922)}
   .v4 .gallery i{top:auto;bottom:20px}
   .v4 .gallery span{font-size:clamp(26px,7.6vw,36px)}
   .v4 .questions4 h2,.v4 .folioHead{margin-bottom:24px}
@@ -79,13 +79,13 @@
 @media(min-width:1051px){
  /* Keep the 3 × 14 × 8 × 1 row on the first screen */
  .v4 .cover{padding-block:clamp(32px,5.6svh,72px)}
- .v4 .gallery button{height:clamp(280px,min(28vw,42svh),480px)}
+ .v4 .gallery :is(button,a){height:clamp(280px,min(28vw,42svh),480px)}
  .v4 .equation{min-height:112px}
 }
 @media(max-width:760px){.v4 .gallery img[src="report4.webp"]{object-position:50% 38%}}
 @media(max-width:760px){
- .v4 .gallery button:nth-child(2) img{left:26%;object-position:50% 34%}
- .v4 .gallery button:nth-child(2):before{background:linear-gradient(90deg,#1d1914 26%,#1d1914c4 50%,transparent 70%)}
+ .v4 .gallery :is(button,a):nth-child(2) img{left:26%;object-position:50% 34%}
+ .v4 .gallery :is(button,a):nth-child(2):before{background:linear-gradient(90deg,#1d1914 26%,#1d1914c4 50%,transparent 70%)}
  .v4 .equation>*{font-size:15px}
  .v4 .verdict dd{font-size:30px}
  .v4 .verdict div:first-child dd{font-size:24px}

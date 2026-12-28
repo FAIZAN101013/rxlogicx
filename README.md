@@ -3,7 +3,7 @@
 A website prototype for a contest. It is not the official RxLogix website.
 
 - `index.html` is the homepage of the chosen design, V6. It links to seven more pages: Platform, PV Case Management, PV Reports, PV Signal, PVOne.AI, Solutions and Request a Demo.
-- `compare.html` shows all six versions side by side.
+- `compare.html` shows all six versions side by side. V3, V3.1, V4, V4.1 and V5 have the same seven pages in their own style, such as `pv-reports-v4.html`.
 
 Cases, dates and counts are fictional. The demo form does not save or send anything. The people and places shown are not RxLogix staff, customers or offices.
 

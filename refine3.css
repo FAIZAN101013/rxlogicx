@@ -7,10 +7,10 @@
 .v3 .console{display:block;position:relative;min-width:0;margin:0;border-radius:16px}
 .v3 .rail{padding:0;background:#edf1f6}
 #switches{display:flex}
-.v3 .rail button{padding:0 4px;gap:8px;justify-content:center;margin:0;border-radius:0;min-height:60px;font-size:clamp(14px,1.1vw,17px);color:var(--muted)}
-.v3 .rail button:hover{background:#f8fafc;color:var(--ink)}
+.v3 .rail :is(button,a){padding:0 4px;gap:8px;justify-content:center;margin:0;border-radius:0;min-height:60px;font-size:clamp(14px,1.1vw,17px);color:var(--muted)}
+.v3 .rail :is(button,a):hover{background:#f8fafc;color:var(--ink)}
 .v3 .rail [aria-pressed=true]{background:white;color:#a23b07;box-shadow:inset 0 3px #f56b25}
-.v3 .rail button:focus-visible{outline-offset:-5px}
+.v3 .rail :is(button,a):focus-visible{outline-offset:-5px}
 .v3 .display{padding:24px 32px 16px}
 .v3 .paneltop h2{font-size:clamp(21px,1.8vw,28px)}
 .v3 .chartlabel{margin:12px 0 16px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:16px}
@@ -27,7 +27,7 @@
 .v3 .workspace img{object-position:center}
 .v3 .sheet mark{background:#ffdfc9;color:var(--ink)}
 @media(min-width:901px) and (max-width:1180px){
-  .v3 .rail button i{display:none}
+  .v3 .rail :is(button,a) i{display:none}
   .v3 .display{padding:20px}
   .note3{right:20px;bottom:36px}
   .lab .actions{gap:16px}
@@ -47,8 +47,8 @@
 @media(max-width:620px){
   .v3 .lab{padding:32px 0}
   .v3 .display{padding:16px 16px 8px}
-  .v3 .rail button{font-size:14px;line-height:1.25;min-height:52px;text-wrap:balance}
-  .v3 .rail button i{display:none}
+  .v3 .rail :is(button,a){font-size:14px;line-height:1.25;min-height:52px;text-wrap:balance}
+  .v3 .rail :is(button,a) i{display:none}
   .v3 .paneltop h2{font-size:19px}
   .v3 .paneltop select{font-size:13px;padding:4px}
   .v3 .plot text{font-size:22px}
@@ -59,12 +59,12 @@
   .v3 .display .link{padding:4px 92px 0 0;min-height:48px;font-size:14px;gap:4px}
 }
 @media(max-width:380px){
-  .v3 .rail button{font-size:13px}
+  .v3 .rail :is(button,a){font-size:13px}
   .v3 .lab .actions{gap:12px}
   .v3 .lab .actions>*{font-size:13px}
   .v3 .bar .logo{font-size:24px}
   .v3 .bar .cta{white-space:nowrap;padding:0 8px;font-size:12px}
-  .v3 .rail button{padding:0 8px;text-align:center}
+  .v3 .rail :is(button,a){padding:0 8px;text-align:center}
   .v3 .plot text:nth-of-type(2n + 5):not(:last-child),
   .v3 .plot text:nth-of-type(14){display:none}
   .v3 .plot:not(:has(text:nth-of-type(10))) text{display:inline}
