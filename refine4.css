@@ -1,0 +1,70 @@
+/* V4 — warm paper, ink and a burnt orange rule. */
+.v4{--orange:#ac3d12;--muted:#504b43}
+.v4 .cover h1{letter-spacing:-.048em;line-height:1.06}
+.v4 main h2{letter-spacing:-.04em;font-weight:430;line-height:1.08}
+.v4 p{font-weight:400;text-wrap:pretty}
+.v4 .gallery small{margin:8px 0 0;font-size:15px}
+.v4 .gallery button{gap:8px}
+.v4 .gallery i{flex:none}
+.v4 .gallery button:before{background:linear-gradient(transparent 20%,#120d0833 43%,#120d08e6)}
+.v4 #tasks small,.v4 #domains button{font-size:16px}
+.v4 .equation b,.v4 #leaf,.v4 #review{font-variant-numeric:tabular-nums}
+.v4 #ai{background:none;padding:0}
+.v4 #ai>div:first-child{padding:0;width:auto}
+.v4 #ai .sheet{padding:clamp(24px,3vw,56px);border:0;border-top:3px solid var(--orange);background:var(--paper)}
+.v4 .sheet blockquote{line-height:1.25;text-wrap:pretty}
+.v4 #review{min-height:68px}
+.v4 .spread h3{font-size:clamp(40px,4.3vw,76px);text-wrap:balance;line-height:1.06;margin-top:32px}
+.v4 .spread>div{padding:clamp(24px,4vw,72px)}
+.v4 .spread a{height:auto;min-height:44px;text-align:left}
+.v4 .spread img{display:block}
+.v4 .questions4{width:min(89%,1480px);max-width:none;padding:0;text-align:left}
+.questions4>div[role]{display:grid;gap:0;margin:0;border-top:1px solid var(--line);grid-template-columns:1fr}
+.questions4 [data-issue]{justify-content:space-between;padding-block:16px;border-bottom:1px solid var(--line);font:400 clamp(23px,2.1vw,36px)/1.2 var(--heading);letter-spacing:-.02em;text-align:left}
+.questions4 [data-issue][aria-pressed=true]{box-shadow:none;border-color:currentColor}
+.questions4 [data-issue][aria-pressed=false] i{visibility:hidden}
+.questions4 article{align-self:center}
+.questions4 #answer4{margin:0 0 20px;min-height:0;font:400 clamp(24px,2.15vw,38px)/1.28 var(--heading);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+.v4 .environment{background:var(--paper)}
+.v4 .environment h2{max-width:12ch}
+.v4 .magazine span{color:var(--orange)}
+.v4 main :focus-visible,.v4 header :focus-visible{outline:3px solid var(--orange);outline-offset:4px;scroll-margin-block:12px}
+.v4 .spread :focus-visible,.v4 .dark :focus-visible{outline-color:white}
+.v4 .tools button:first-child{width:44px}
+@media (prefers-reduced-motion:no-preference){
+  .cover[data-enter]{animation:enter .45s ease-out}
+  .gallery button:hover{transform:translateY(-2px)}
+  .questions4 [data-issue] i{animation:enter .2s ease-out}
+}
+@media(min-width:761px){
+  .v4 .questions4{display:grid;grid-template-columns:40% 52%;gap:40px 8%}
+  .questions4 h2{grid-column:1/-1}
+  .v4 .environment{grid-template-columns:46% 1fr;column-gap:8%}
+  .v4 .environment img{height:100%;max-height:none;position:absolute;inset:0}
+  .environment>div{position:relative}
+  .v4 .magazine>div{grid-template-columns:1.2fr 1fr;gap:0 4%}
+  .magazine a:first-child{grid-row:span 2;font-size:clamp(32px,3vw,52px)}
+  .magazine a:first-child img{aspect-ratio:2.1}
+  .magazine a:nth-child(n+2){display:grid;grid-template-columns:38% 1fr auto;align-content:center;gap:8px 16px}
+  .magazine a:nth-child(n+2) img{grid-row:span 2;aspect-ratio:1.25}
+  .magazine a:nth-child(n+2) span{margin:0;align-self:end;grid-column:2/-1}
+  .magazine a:nth-child(n+2) i{margin:0}
+  .v4 .dark .block{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .v4 .dark h2{max-width:16ch}
+  .v4 .dark .actions{margin:0}
+}
+@media(max-width:1100px){
+  .v4 .gallery i{position:absolute;right:16px;top:16px;background:#17151191}
+  .magazine a:nth-child(n+2){font-size:21px;gap:8px}
+}
+@media(max-width:760px){
+  .v4 .gallery button:before{background:linear-gradient(90deg,#100c09dc,#100c0966 80%,#100c0922)}
+  .v4 .gallery i{top:auto;bottom:20px}
+  .v4 .gallery span{font-size:clamp(26px,7.6vw,36px)}
+  .v4 .questions4 h2,.v4 .folioHead{margin-bottom:24px}
+  .questions4 article{margin-top:28px}
+  .v4 .environment h2{font-size:40px}
+  .v4 .magazine span{margin:16px 0 8px}
+  .v4 .magazine a{font-size:28px}
+}
+.v4 .cover h1 .term{color:inherit;white-space:nowrap}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RxLogix | Homepage comparison</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2)}
+*{box-sizing:border-box}
+body{background:#f4f4f1;color:#172122;font:15px Manrope,Arial,sans-serif;margin:0}
+header,nav,h2,header div{display:flex;align-items:center;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:1;background:white;border-bottom:1px solid #dddeda;padding:14px 2.5vw;gap:12px 28px;justify-content:space-between}
+h1{font-size:20px;letter-spacing:-.04em;margin:0}
+h1 span{font-weight:500;color:#535958;margin-left:10px;border-left:1px solid #ddd;padding-left:12px}
+a,button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;min-height:44px}
+a,button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}
+nav a{padding:0 12px}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #cc5500;outline-offset:2px}
+button,select{background:white;border:1px solid #afb4b2;padding:0 13px}
+button:first-of-type{border-radius:6px 0 0 6px}
+button:last-of-type{border-radius:0 6px 6px 0;border-left:0}
+[aria-pressed=true]{background:#172122;border-color:#172122;color:white}
+select{border-radius:6px;margin-right:12px;max-width:100%}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2vw;padding:14px 2.5vw 4vw}
+main.single{grid-template-columns:minmax(0,1fr);max-width:1520px;margin:auto}
+h2{justify-content:space-between;font-size:16px;gap:0 10px;margin:0 auto 5px;max-width:1440px}
+h2 a{font-size:13px;color:#49504e}
+.frame{max-width:100%;margin:auto;overflow:hidden;background:white;outline:1px solid #d0d3cf}
+iframe{display:block;transform-origin:top left;border:none}
+.phone section{min-width:0;width:100%;max-width:390px;margin:auto}
+.phone{max-width:920px;margin:auto}
+@media(max-width:900px){header{position:static}main{grid-template-columns:minmax(0,1fr);gap:18px}header div{gap:8px 0}nav a{padding:0 9px}h2{font-size:14px}}
+</style></head><body>
+<header><h1>RxLogix<span>Homepage review</span></h1>
+<nav aria-label="Open a version"><a href="index.html">Homepage</a></nav>
+<div><select aria-label="Compare designs"><option value="all">All six designs</option><option value="3,3.1,4,4.1,5">Five originals</option><option value="3,3.1,4,4.1">V3 through V4.1</option></select><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div></header>
+<main></main>
+<script>
+const designs=[
+ ['3','Safety workspace'],
+ ['3.1','Safety studio'],
+ ['4','Photo gallery'],
+ ['4.1','Research journal'],
+ ['5','Follow a report'],
+ ['6','Connected safety']
+]
+const main=document.querySelector('main'),pair=document.querySelector('select')
+const params=new URLSearchParams(location.search)
+let mobile=params.get('device')==='mobile'
+const versions=designs.map(([n])=>n)
+for(const [n,title] of designs){
+ const path='indexv'+n+'.html'
+ document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="'+path+'" target="_blank">V'+n+'</a>')
+ main.insertAdjacentHTML('beforeend','<section><h2><span>V'+n+' · '+title+'</span><a href="'+path+'" target="_blank">Open V'+n+' ↗</a></h2><div class="frame"><iframe width="1440" height="900" title="'+title+'" src="'+path+'"></iframe></div></section>')
+ pair.add(new Option('V'+n+' only',n))
+}
+versions.forEach((v,i)=>versions.slice(i+1).forEach(other=>pair.add(new Option('V'+v+' and V'+other,v+','+other))))
+if([...pair.options].some(o=>o.value===params.get('show')))pair.value=params.get('show')
+function resize(){
+ for(const f of document.querySelectorAll('section:not([hidden]) iframe')){
+  const width=mobile?390:1440,height=mobile?844:900
+  const scale=Math.min(1,f.closest('section').clientWidth/width)
+  if(f.width!=width)f.width=width
+  if(f.height!=height)f.height=height
+  f.style.transform='scale('+scale+')'
+  f.parentNode.style.width=scale*width+'px'
+  f.parentNode.style.height=scale*height+'px'
+ }
+}
+const buttons=document.querySelectorAll('button')
+function render(){
+ const show=pair.value==='all'?versions:pair.value.split(',')
+ main.classList.toggle('single',show.length===1)
+ main.classList.toggle('phone',mobile)
+ document.querySelectorAll('section').forEach((s,i)=>s.hidden=!show.includes(versions[i]))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===mobile))
+ resize()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mobile=!!i;render();window.scrollTo(0,0)})
+pair.onchange=()=>{render();window.scrollTo(0,0)}
+new ResizeObserver(resize).observe(main);window.onresize=resize
+render()
+</script></body></html>
