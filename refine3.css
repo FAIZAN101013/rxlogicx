@@ -77,3 +77,19 @@
   .v3 .lab .cta:active{transform:translateY(1px)}
   @keyframes arrive3{from{opacity:0;transform:translateY(8px)}}
 }
+/* Shared panels in V3's night blue and orange */
+.v3{--accent:#a23b07;--film-bg:#0d192b;--film-accent:#ff9961}
+.v3 dialog h2,.v3 .menu-grid h2{font-weight:500}
+.v3 .verdict dd{font-family:var(--heading)}
+.v3 .verdict div:last-child{background:#ffe9dc;margin-inline:-12px;padding-inline:12px;border-radius:8px;border-color:transparent}
+.v3 .sheet hr{display:none}
+.v3 .sheet .verdict+small{margin-top:12px}
+@media(max-width:760px){
+ .v3 .equation{gap:8px 16px;padding:20px 0}
+ .v3 .equation>*{font-size:17px;line-height:1.25;gap:4px;padding:10px 0;color:var(--ink)}
+ .v3 .equation b{font-size:48px;line-height:1}
+}
+.v3 .bar [aria-expanded=true]{color:#ffad78}
+.v3 .bar :focus-visible{outline-color:#8fd0ff}
+.v3 .sheet mark{white-space:nowrap}
+.v3 h2{text-wrap:balance}

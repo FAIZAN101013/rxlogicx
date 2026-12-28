@@ -18,7 +18,7 @@
    const group=filter.selectedIndex-1
    const first=group<0?0:core[group]
    const last=group<0?modules.length:core[group+1]
-   document.querySelector('#moduleList').innerHTML=modules.slice(first,last).map((name,i)=>row(name,'m'+(first+i))).join('')
+   document.querySelector('#moduleList').innerHTML=modules.slice(first,last).map((name,i)=>row(icon(moduleIcons[first+i])+name,'m'+(first+i))).join('')
   }
   filter.onchange=updateModules
   updateModules()

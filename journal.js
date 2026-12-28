@@ -1,7 +1,7 @@
 const features=[
  [9,'science','Scientist reviewing data beside a microscope','Which cases belong together?'],
  [0,'pipette','A laboratory worker using a pipette','Following up on a missing date'],
- [4,'facade','Curved panels on an architectural façade','Preparing a periodic summary']]
+ [4,'report4','A printed safety report with a line chart','Preparing a periodic summary']]
 let selected=0
 function feature(i){
  selected=(i+features.length)%features.length

@@ -77,8 +77,3 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  refresh()
 })
-
-
-$('#edit').onclick=()=>{$('.check').innerHTML='<span>Reviewer selected <b>12 May</b>. The report arrived two days later.</span>'+btn('Explore PV Case Management','m0')}
-
-

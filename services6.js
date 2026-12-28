@@ -1,4 +1,4 @@
-// V6 copy of services.js. V3.1, V4.1 and V5 still use services.js.
+// Shared data, menus, search and pop-ups for the V6 site. Earlier versions have their own copy.
 const $=s=>document.querySelector(s)
 const groups=['Manage cases','Prepare reports','Detect signals','Share data']
 const modules=['Case Management','Triage','Gateway','Portal','Reports','Central','Quality','Publisher','Agreements','Signal','Risk Manager','Analytics','Clinical','DataHub'].map(x=>'PV '+x)
@@ -7,14 +7,24 @@ const domains=['Human Health','Animal Health','Medical Devices','Cosmetovigilanc
 const symbols=['heart-pulse','paw-print','stethoscope','droplet','package-check','microscope','messages-square','pill']
 const core=[0,4,9,13], mapping=[0,0,1,9,6,11,3,4]
 const icon=n=>'<i aria-hidden="true">'+icons[n]+'</i>'
-const btn=(label,action,cl='')=>'<button class="'+cl+'" data-open="'+action+'">'+label+'</button>'
+const slug=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+// Pages that exist. Everything else in the module and domain lists opens its entry on an overview page.
+function pageFor(key){
+ const i=+key.slice(1)
+ if(/^m\d+$/.test(key))return [0,4,9].includes(i)?slug(modules[i])+'.html':'platform.html#'+slug(modules[i])
+ if(/^d\d+$/.test(key))return 'solutions.html#'+slug(domains[i])
+}
+const btn=(label,action,cl='')=>{
+ const page=pageFor(action)
+ return page?'<a class="'+cl+'" href="'+page+'">'+label+'</a>':'<button class="'+cl+'" data-open="'+action+'">'+label+'</button>'
+}
 const row=(label,action)=>btn(label+icon('arrow-up-right'),action,'row')
 const list=(arr,key,start=0)=>arr.map((x,i)=>btn(x,key+(i+start))).join('')
 const dialog=$('dialog'), panel=$('#panel'), drop=$('#dropdown')
 document.querySelectorAll('[data-i]').forEach(i=>{i.innerHTML=icons[i.dataset.i];i.ariaHidden='true'})
 const products=groups.map((x,i)=>'<div><strong>'+x+'</strong>'+list(modules.slice(core[i],core[i+1]),'m',core[i])+'</div>').join('')
 const live='https://rxlogix.com/'
-const intro6=text=>'<p class="intro6">'+text+'</p>'
+const intro6=(text,label,page)=>'<p class="intro6">'+text+'</p>'+(page?'<a class="overview6" href="'+page+'">'+label+icon('arrow-right')+'</a>':'')
 const item6=(label,note,url)=>url?'<a href="'+live+url+'"><span>'+label+icon('arrow-up-right')+'<small>'+note+'</small></span></a>':''
 const about6={
  platform:'Software for managing safety cases, preparing reports and detecting signals.',
@@ -27,16 +37,16 @@ const resources=item6('Webinars','Past and upcoming product sessions','webinars/
  btn('<span>Podcasts<small>Conversations about drug safety</small></span>','podcasts')+
  btn('<span>Platform film<small>20-second silent preview</small></span>','film')
 const company=btn('About RxLogix','about')+'<a href="'+live+'">Visit RxLogix '+icon('arrow-up-right')+'</a>'
-const languages='<a href="#main">English</a><span lang="ja">日本語（準備中）</span>'
+const languages='<a href="#main" aria-current="true">English</a><span lang="ja">日本語（準備中）</span>'
 const menus={
- platform:intro6(about6.platform)+products,
- solutions:intro6(about6.solutions)+list(domains,'d'),
+ platform:intro6(about6.platform,'Platform overview','platform.html')+products,
+ solutions:intro6(about6.solutions,'All solutions','solutions.html')+list(domains,'d'),
  interact:intro6(about6.interact)+resources,
  company,
  language:languages,
- mobile:'<div>'+btn('Search','search')+'<a href="#modules">All 14 modules</a><a href="#ai">PVOne.AI</a></div>'+
-  '<h2>Platform</h2>'+intro6(about6.platform)+products+
-  '<h2>Solutions</h2>'+intro6(about6.solutions)+list(domains,'d')+
+ mobile:'<div>'+btn('Search','search')+'<a href="pvone-ai.html">PVOne.AI</a><a href="request-a-demo.html">Request a Demo</a></div>'+
+  '<h2>Platform</h2>'+intro6(about6.platform,'Platform overview','platform.html')+products+
+  '<h2>Solutions</h2>'+intro6(about6.solutions,'All solutions','solutions.html')+list(domains,'d')+
   '<h2>Interact</h2>'+intro6(about6.interact)+resources+
   '<h2>Company</h2>'+company+'<div>'+languages+'</div>'
 }
@@ -48,7 +58,7 @@ const plain=text=>text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const catalog=[
  ...modules.map((name,i)=>({name,words:(aliases[i]||'')+' '+groups[core.findLastIndex(start=>i>=start)],text:info[i],action:'m'+i})),
  ...domains.map((name,i)=>({name,words:'',text:'',action:'d'+i})),
- {name:'PVOne.AI',words:'ai artificial intelligence',text:'',href:'#ai'},
+ {name:'PVOne.AI',words:'ai artificial intelligence',text:'',href:'pvone-ai.html'},
  {name:'Webinars',words:'recordings',text:'',href:live+'webinars/'},
  {name:'Case Studies',words:'customer stories',text:'',href:live+'case-study/'},
  {name:'Events',words:'conferences',text:'',href:live+'events/'},
@@ -118,7 +128,7 @@ document.addEventListener('click',e=>{
  }
  
  if(action)openPanel(action.dataset.open)
- if(e.target.closest('.close')||e.target===dialog||e.target.closest('dialog a[href^="#"]'))dialog.close()
+ if(e.target.closest('.close')||e.target===dialog||e.target.closest('dialog a:not([target])'))dialog.close()
 })
 function show(title,html){
  panel.innerHTML='<h2 id="heading">'+title+'</h2>'+html
@@ -135,13 +145,8 @@ const needed6={
  safety:['Safety reporting','<p>This prototype cannot receive safety reports. RxLogix will supply the approved instructions and contact details.</p>']
 }
 function openPanel(key){
- const i=+key.slice(1)
- if(/^m\d+$/.test(key))return show(modules[i],'<p>'+info[i]+'</p>'+btn('Request a Demo','demo'+i,'cta')+row('All 14 modules','modules'))
- if(/^d\d+$/.test(key))return show(domains[i],'<p>'+info[mapping[i]]+'</p><small>Suggested starting point</small>'+row(modules[mapping[i]],'m'+mapping[i]))
- if(key==='core')return show('3 core products','<div class="core6">'+[0,4,9].map(n=>'<div>'+row(modules[n],'m'+n)+'<p>'+info[n]+'</p></div>').join('')+'</div>'+row('All 14 modules','modules'))
  if(needed6[key])return show(needed6[key][0],needed6[key][1])
- if(key==='modules')return show('14 connected modules','<div class="choices">'+products+'</div>')
- if(key==='about')return show('About RxLogix','<p>RxLogix develops software for drug safety teams. Its platform connects case management, reporting and signal review.</p>'+row('Explore the platform','modules'))
+ if(key==='about')return show('About RxLogix','<p>RxLogix develops software for drug safety teams. Its platform connects case management, reporting and signal review.</p>'+'<a class="row" href="platform.html">Explore the platform'+icon('arrow-up-right')+'</a>')
  if(key==='privacy')return show('Demo privacy','<p>This prototype does not save or send form entries. Use fictional details only. External links open the RxLogix website.</p>')
  if(key==='search'){
   show('Search RxLogix','<label>Product, task or domain<input type="search" autofocus autocomplete="off" spellcheck="false" maxlength="80"></label><p id="near" role="status"></p><div id="results"></div>')
@@ -149,44 +154,10 @@ function openPanel(key){
   input.oninput=()=>{
    const found=findItems(input.value,catalog)
    $('#near').textContent=!found.items.length?'No matches. Try a task like “prepare reports”.':found.near?'No exact match. Did you mean '+found.items.map(x=>x.name).join(' or ')+'?':input.value.trim()?found.items.length+(found.items.length===1?' result':' results'):''
-   $('#results').innerHTML=found.items.map(x=>x.action?row(x.name,x.action):'<a class="row" href="'+x.href+'">'+x.name+icon('arrow-up-right')+'</a>').join('')||row('Browse all 14 modules','modules')
+   $('#results').innerHTML=found.items.map(x=>x.action?row(x.name,x.action):'<a class="row" href="'+x.href+'">'+x.name+icon('arrow-up-right')+'</a>').join('')||'<a class="row" href="platform.html#modules">Browse all 14 modules'+icon('arrow-up-right')+'</a>'
   }
   input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim()){e.preventDefault();$('#results').firstElementChild.click()}}
   input.oninput();input.focus()
  }
- if(key.startsWith('demo'))openDemo6(key)
  if(key==='film')playCaseFilm()
-}
-
-const fields6=[
- ['name','Name','text','name','Enter your name.'],
- ['email','Work email','email','email','Enter your work email.'],
- ['organization','Organization','text','organization','Enter your organization.'],
- ['country','Country','text','country-name','Enter your country.']
-]
-function openDemo6(key){
- show('Request a Demo','<small>Prototype only. Use fictional details. Nothing will be sent.</small><form novalidate>'+
-  fields6.map(([id,label,type,fill])=>'<div class="field6"><label for="demo-'+id+'">'+label+'</label><input id="demo-'+id+'" name="'+id+'" type="'+type+'" autocomplete="'+fill+'" required maxlength="254" aria-describedby="error-'+id+'"><span class="error6" id="error-'+id+'"></span></div>').join('')+
-  '<div class="field6"><label for="demo-product">Product interest</label><select id="demo-product" name="product"><option>Entire platform</option>'+modules.map((x,j)=>'<option'+(key==='demo'+j?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
-  '<label class="consent6"><input type="checkbox" name="marketing"><span>Email me RxLogix news and event invitations (optional)</span></label>'+
-  '<button class="cta">Preview confirmation</button>'+
-  '<div class="formlinks6"><a href="'+live+'rxlogix-privacy-policy/" target="_blank" rel="noopener">Privacy policy (opens a new tab)'+icon('arrow-up-right')+'</a>'+
-  '<details><summary>Safety reporting</summary>'+needed6.safety[1]+'</details></div></form>')
- const form=panel.querySelector('form'),inputs=fields6.map(([id])=>form.elements[id])
- function check(input,i){
-  const value=input.value.trim()
-  const message=!value?fields6[i][4]:input.type==='email'&&(input.validity.typeMismatch||!/@[^@]+\.[^@.]+$/.test(value))?'Enter an email address like name@example.com.':''
-  $('#error-'+input.name).textContent=message
-  if(message)input.setAttribute('aria-invalid','true')
-  else input.removeAttribute('aria-invalid')
-  return !message
- }
- inputs.forEach((input,i)=>input.addEventListener('input',()=>{if(input.hasAttribute('aria-invalid'))check(input,i)}))
- form.onsubmit=e=>{
-  e.preventDefault()
-  const wrong=inputs.filter((input,i)=>!check(input,i))
-  if(wrong.length)return wrong[0].focus()
-  show('Demo request preview','<p>You selected '+form.elements.product.value+'. This completes the practice form. No request was sent.</p><button class="close-form cta">Return to homepage</button>')
-  $('.close-form').onclick=()=>{dialog.close();location.hash='main'}
- }
 }

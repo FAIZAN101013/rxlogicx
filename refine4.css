@@ -68,3 +68,26 @@
   .v4 .magazine a{font-size:28px}
 }
 .v4 .cover h1 .term{color:inherit;white-space:nowrap}
+/* Shared panels in V4's paper and ink */
+.v4{--accent:#ac3d12;--film-bg:#211d18;--film-accent:#f0a07d}
+.v4 dialog{border-radius:0;background:var(--sand)}
+.v4 .verdict dd{font-family:var(--heading);font-size:36px}
+.v4 .verdict div:first-child dd{font-size:26px}
+.v4 .sheet>small{margin-top:4px}
+.v4 .sheet hr{display:none}
+.v4 .gallery img[src="report4.webp"]{object-position:50% 20%}
+@media(min-width:1051px){
+ /* Keep the 3 × 14 × 8 × 1 row on the first screen */
+ .v4 .cover{padding-block:clamp(32px,5.6svh,72px)}
+ .v4 .gallery button{height:clamp(280px,min(28vw,42svh),480px)}
+ .v4 .equation{min-height:112px}
+}
+@media(max-width:760px){.v4 .gallery img[src="report4.webp"]{object-position:50% 38%}}
+@media(max-width:760px){
+ .v4 .gallery button:nth-child(2) img{left:26%;object-position:50% 34%}
+ .v4 .gallery button:nth-child(2):before{background:linear-gradient(90deg,#1d1914 26%,#1d1914c4 50%,transparent 70%)}
+ .v4 .equation>*{font-size:15px}
+ .v4 .verdict dd{font-size:30px}
+ .v4 .verdict div:first-child dd{font-size:24px}
+ .v4 .verdict dt{line-height:1.3}
+}

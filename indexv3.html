@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RxLogix V3 | Safety workspace</title>
+<title>RxLogix | Drug safety software</title>
 <meta name="description" content="Explore RxLogix software for safety case management, reporting and signal detection.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta property="og:title" content="RxLogix | Drug safety software"><meta property="og:description" content="Manage safety cases, prepare reports and detect signals."><meta property="og:image" content="science.webp">
 
-<link rel="stylesheet" href="style.css">
-<script defer src="icons.js"></script><script defer src="home.js"></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="services.css">
+<script defer src="icons.js"></script><script defer src="icons6.js"></script><script defer src="services.js"></script>
 <link rel="stylesheet" href="v2.css">
 <script defer src="v2.js"></script>
 <link rel="stylesheet" href="concepts.css"><script defer src="concepts.js"></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="sections.css"><script defer src="sections.js"></script><link rel="stylesheet" href="features.css"><script defer src="features.js"></script><link rel="stylesheet" href="refine3.css"><script defer src="refine3.js"></script></head>
@@ -34,18 +34,18 @@
 <main id="main" data-design="3">
 <section class="lab"><div class="wrap">
 <div class="intro3"><h1>You discover medicines.<br>We power <span>drug safety.</span></h1>
-<p>RxLogix software helps drug safety teams trace a signal back to individual cases and use those records in safety reports.</p><div class="actions"><a class="cta" href="#platform">Explore the Platform<i data-i="arrow-right"></i></a>
+<p>RxLogix helps drug safety teams trace a signal back to its cases and reuse those records in reports.</p><div class="actions"><button class="cta" data-open="modules">Explore the Platform<i data-i="arrow-right"></i></button>
 <button class="film" data-open="film"><i data-i="circle-play"></i>Watch Film</button></div>
 </div><div class="console" role="region" aria-label="Interactive drug safety example">
 <div class="rail"><div id="switches" role="group" aria-label="Workflow">
 <button data-stage="0" aria-pressed="true"><i data-i="activity"></i>Detect signals</button>
 <button data-stage="1" aria-pressed="false"><i data-i="clipboard-list"></i>Manage cases</button>
-<button data-stage="2" aria-pressed="false"><i data-i="chart-column"></i>Prepare reports</button>
+<button data-stage="2" aria-pressed="false"><i data-i="file-chart-line"></i>Prepare reports</button>
 </div></div>
 <div class="display"></div><small class="note3">Illustrative data</small>
 </div></div></section>
 <div class="equation wrap">
-<a href="#platform"><b>3</b>Core Products<i data-i="arrow-up-right"></i></a>
+<button data-open="core"><b>3</b>Core Products<i data-i="arrow-up-right"></i></button>
 <button data-open="modules"><b>14</b>Connected Modules<i data-i="arrow-up-right"></i></button>
 <a href="#solutions"><b>8</b>Domains<i data-i="arrow-up-right"></i></a>
 <a href="#ai"><b>1</b>Intelligence Layer<i data-i="arrow-up-right"></i></a>
@@ -56,10 +56,9 @@
 </section>
 <section id="solutions"><div class="wrap block"><h2>Explore by domain</h2><div id="domains"></div></div></section>
 <section id="ai" class="wrap block split">
-<div><h2>Which date belongs in the case?</h2><p>PVOne.AI suggests an event date. A reviewer checks the original report before saving the date in the case record.</p><button data-open="demo" class="link">Request a Demo<i data-i="arrow-right"></i></button></div>
+<div><h2>Which date belongs in the case?</h2><p>PVOne.AI suggests an event date. A reviewer checks the original report and corrects the date before saving the case.</p><button data-open="demo" class="link">Request a Demo<i data-i="arrow-right"></i></button></div>
 <div class="sheet"><small>Illustrative case review</small><blockquote>“The event began on <mark>12 May</mark>. We received the report on 14 May.”</blockquote><hr>
-<div id="review" aria-live="polite">Suggested event date <strong>14 May</strong></div>
-<button class="link" id="correct">Show reviewer’s decision<i data-i="arrow-right"></i></button></div>
+<dl class="verdict"><div><dt>PVOne.AI suggestion</dt><dd>14 May</dd></div><div><dt>Reviewer’s correction</dt><dd>12 May</dd></div></dl><small>14 May was the date the report arrived.</small></div>
 </section>
 <section class="network">
 <h2>Where does the data go?</h2>

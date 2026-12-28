@@ -14,17 +14,17 @@ h1 .term{font:430 1.1em/1 newsreader;letter-spacing:-.035em;color:var(--rust);wh
 .actions{gap:24px}
 .actions .cta{height:52px;padding:0 20px}
 .gallery{display:grid;grid-template-columns:1.35fr 1fr 1.2fr;gap:12px;animation:enter .75s ease-out}
-.gallery button{position:relative;overflow:hidden;background:var(--ink);height:clamp(292px,calc(86svh - 85px - 11vw - 14vh),530px);color:white;align-items:end;justify-content:space-between;padding:min(2vw,32px);text-align:left;border-radius:4px}
-.gallery img,.gallery button:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.gallery a{position:relative;overflow:hidden;background:var(--ink);height:clamp(292px,calc(86svh - 85px - 11vw - 14vh),530px);color:white;align-items:end;justify-content:space-between;padding:min(2vw,32px);text-align:left;border-radius:4px}
+.gallery img,.gallery a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
 .gallery img[src="cells.webp"]{object-position:97% center}
-.gallery button:before{content:"";background:linear-gradient(transparent 30%,#02122629 48%,#021226ea);z-index:1}
+.gallery a:before{content:"";background:linear-gradient(transparent 30%,#02122629 48%,#021226ea);z-index:1}
 .gallery span,.gallery i{position:relative;z-index:2}
 .gallery span{font-size:min(2.3vw,36px);letter-spacing:-.04em;font-weight:550}
 .gallery small{color:white;letter-spacing:0;font-size:16px}
 .gallery i{width:44px;height:44px;border:1px solid #ffffffa8;border-radius:50%;align-items:center;justify-content:center}
-.gallery button:hover{transform:translateY(-2px)}
-.gallery button:hover img{transform:scale(1.03)}
-.gallery button:hover i{background:white;color:var(--ink)}
+.gallery a:hover{transform:translateY(-2px)}
+.gallery a:hover img{transform:scale(1.03)}
+.gallery a:hover i{background:white;color:var(--ink)}
 .equation,.ends{display:flex;align-items:center;justify-content:space-between}
 .equation{min-height:max(116px,13svh)}
 .equation b{font:430 52px/1 newsreader;letter-spacing:-.06em;padding-top:8px}
@@ -66,7 +66,7 @@ blockquote{margin:0 0 32px;font-size:clamp(28px,3vw,48px);letter-spacing:-.035em
  body h1{font-size:7.4vw}
  .cover>div{display:flex;align-items:center;justify-content:space-between;gap:20px}
  .cover p{margin:0;max-width:42vw;font-size:16px}
- .gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery button{height:clamp(284px,42svh,420px)}
+ .gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery a{height:clamp(284px,42svh,420px)}
  .gallery small{font-size:14px}.gallery span{font-size:2.4vw}.gallery i{width:32px;height:32px}
  .equation i{display:none}.equation b{font-size:40px}
  .split{grid-template-columns:1fr;gap:32px}
@@ -78,9 +78,9 @@ blockquote{margin:0 0 32px;font-size:clamp(28px,3vw,48px);letter-spacing:-.035em
  .cover{padding-block:32px;gap:12px}
  body h1{font-size:8.45vw}
  .gallery{grid-template-columns:1fr}
- .gallery button{height:clamp(128px,17svh,196px);padding:16px}
+ .gallery a{height:clamp(128px,17svh,196px);padding:16px}
  .gallery span{font-size:24px}.gallery i{width:40px;height:40px;background:#02122688}
- .gallery button:before{background:linear-gradient(45deg,#021226ed,#02122677 55%,transparent 95%)}
+ .gallery a:before{background:linear-gradient(45deg,#021226ed,#02122677 55%,transparent 95%)}
  .gallery img[src="cells.webp"]{object-position:50% 58%}
  .equation{display:grid;grid-template-columns:1fr 1fr;padding-block:20px;gap:12px}
  .equation a{justify-content:start;line-height:1.25}
@@ -101,14 +101,14 @@ blockquote{margin:0 0 32px;font-size:clamp(28px,3vw,48px);letter-spacing:-.035em
 
 
 
-.gallery button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.gallery a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 #platform .split{margin-top:0}
 .block{padding-block:clamp(52px,6vw,100px)}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  @supports (animation-timeline:view()){
   header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:var(--orange);transform-origin:left;animation:progress6 linear both;animation-timeline:scroll(root)}
-  .feature img,.reading6 a,#domains button,.equation b,.chart,.feature h2,#ai blockquote{animation:appear6 linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+  .feature img,.reading6 a,#domains a,.equation b,.chart,.feature h2,#ai blockquote{animation:appear6 linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
   #bars span{transform-origin:bottom;animation:grow6 linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
  }
  #moduleList .row{animation:enter .25s ease-out}
@@ -136,10 +136,10 @@ blockquote{margin:0 0 32px;font-size:clamp(28px,3vw,48px);letter-spacing:-.035em
 /* Eight domains */
 #solutions h2{text-align:center}
 #domains{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:36px;background:#c6d7de;border:1px solid #c6d7de}
-#domains button{display:flex;position:relative;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(16px,2vw,36px);background:var(--paper);font-size:clamp(16px,1.35vw,22px);text-align:left;line-height:1.2}
-#domains button i:first-child svg{width:36px;height:36px;stroke-width:1.4;color:var(--rust)}
-#domains button i:last-child{position:absolute;right:10%;top:20%;opacity:.65}
-#domains button:is(:hover,:focus-visible){background:white;color:var(--rust)}
+#domains a{display:flex;position:relative;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(16px,2vw,36px);background:var(--paper);font-size:clamp(16px,1.35vw,22px);text-align:left;line-height:1.2}
+#domains a i:first-child svg{width:36px;height:36px;stroke-width:1.4;color:var(--rust)}
+#domains a i:last-child{position:absolute;right:10%;top:20%;opacity:.65}
+#domains a:is(:hover,:focus-visible){background:white;color:var(--rust)}
 /* Editorial links and footer */
 .reading6{margin-top:36px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
 .reading6 a{display:block}
@@ -169,17 +169,17 @@ blockquote{margin:0 0 32px;font-size:clamp(28px,3vw,48px);letter-spacing:-.035em
  .reading6 img{height:48vw}
  #tasks6{gap:6px;margin-top:16px}
  #tasks6 button{font-size:14px;padding-inline:10px;gap:5px}
- #domains button{padding:14px;gap:20px}
- #domains button span{overflow-wrap:anywhere}
- #domains button i:first-child svg{width:28px;height:28px}
- #domains button i:last-child{top:16px}
+ #domains a{padding:14px;gap:20px}
+ #domains a span{overflow-wrap:anywhere}
+ #domains a i:first-child svg{width:28px;height:28px}
+ #domains a i:last-child{top:16px}
  .footgrid{gap:22px 12px;padding-block:28px}
  .footgrid>div:first-child{grid-column:1/-1}
  .footgrid>div:last-child{grid-column:1/-1;flex-flow:row wrap;column-gap:18px}
  .footgrid>div:last-child strong{width:100%}
  .legal6{gap:12px;flex-wrap:wrap;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.reading6 a:hover img,.gallery button:hover img,.gallery button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reading6 a:hover img,.gallery a:hover img,.gallery a:hover{transform:none}}
 .gallery video.motion6{inset:0;width:100%;height:100%;object-fit:cover;transform:none!important;animation:cinematic6 3s both;pointer-events:none}
 @keyframes cinematic6{0%,100%{opacity:0}12%,87%{opacity:1}}
 dialog:has(.theater6){width:min(92vw,865px);padding:0;max-height:94dvh;background:#091c31;color:white;box-shadow:0 20px 90px #0714255c}
@@ -222,10 +222,10 @@ dialog:has(.theater6) #panel{position:relative;isolation:isolate}
 .still6{overflow:hidden;background:#091c31}
 .theater6:after{background:linear-gradient(180deg,#041427bf,transparent 24%,transparent 40%,#06182bea 65%,#071b30fa)}
 .script6[open]{background:#091c31;margin-inline:0;padding-inline:5%}
-.gallery button>video.motion6{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none;z-index:0;translate:none}
-.gallery button{isolation:isolate}
-.gallery button:hover{transform:none}
-.gallery button:hover img:first-child{transform:none}
+.gallery a>video.motion6{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none;z-index:0;translate:none}
+.gallery a{isolation:isolate}
+.gallery a:hover{transform:none}
+.gallery a:hover img:first-child{transform:none}
 
 .still6 video{object-fit:cover;z-index:0}
 
@@ -241,8 +241,7 @@ h1 .term{font-weight:660;letter-spacing:-.04em}
 h2{font-weight:640;letter-spacing:-.035em;text-wrap:balance}
 .equation b{font-weight:620}
 /* The report is white paper, so its label needs a denser shade than the photographs. */
-.gallery button:nth-child(2):before{background:linear-gradient(transparent 38%,#021226b8 62%,#021226f5 78%)}
-.equation button{gap:12px;font-weight:600}
+.gallery a:nth-child(2):before{background:linear-gradient(transparent 38%,#021226b8 62%,#021226f5 78%)}
 /* Tap targets */
 body :is(a,button){min-width:44px}
 :is(.footgrid a,#steps button){justify-content:flex-start}
@@ -252,11 +251,6 @@ body :is(a,button){min-width:44px}
 .menu-grid small{margin-top:2px;font-weight:450}
 .menu-grid span i{display:inline-flex;vertical-align:-4px;margin-left:6px}
 .menu-grid :is(a,button):has(small){align-items:flex-start;line-height:1.35;padding-block:6px}
-/* Core products */
-.core6 p{margin:0 0 20px}
-.core6 .row{border:0;padding:4px 0;font-size:20px}
-.core6>div+div{border-top:1px solid var(--line);padding-top:12px}
-dialog>#panel>.row,.core6+.row{margin-top:8px}
 #near{min-height:1.55em;margin:4px 0;font-size:16px}
 #near6{margin:0 0 8px;font-size:16px}
 #heading:focus{outline:none}
@@ -297,17 +291,15 @@ dialog>#panel>.row,.core6+.row{margin-top:8px}
 .footgrid small{color:#ffb58f;font-size:13px}
 .tools button:first-child{width:44px}
 @media(min-width:1031px){.menu-grid:has(>.intro6~[data-open=podcasts]){grid-template-columns:repeat(5,1fr)}}
-@media(max-width:1240px){.equation button{gap:8px;font-size:14px}}
-@media(min-width:761px) and (max-width:1030px){.gallery button:nth-child(2)>:is(img,video.motion6){object-position:43% 50%}}
+@media(min-width:761px) and (max-width:1030px){.gallery a:nth-child(2)>:is(img,video.motion6){object-position:43% 50%}}
 @media(max-width:970px){
  .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .footgrid>div:first-child{grid-column:1/-1}
 }
 @media(max-width:760px){
- .equation button{justify-content:start;line-height:1.25;text-align:left}
  .footgrid>div:last-child{grid-column:auto;flex-flow:column}
- .gallery button:nth-child(2)>:is(img,video.motion6){left:25%;object-position:50% 30%}
- .gallery button:nth-child(2):before{background:linear-gradient(90deg,#0b2743 25%,#0b2743c4 42%,transparent 62%)}
+ .gallery a:nth-child(2)>:is(img,video.motion6){left:25%;object-position:50% 30%}
+ .gallery a:nth-child(2):before{background:linear-gradient(90deg,#0b2743 25%,#0b2743c4 42%,transparent 62%)}
  .player6{flex-wrap:wrap}
  .player6 input[type=range]{flex:1 1 40%}
 }
@@ -324,3 +316,11 @@ dialog>#panel>.row,.core6+.row{margin-top:8px}
 body:has(.explore6) .legal6{padding-bottom:76px}
 .legal6 a.all6{margin-left:0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.explore6{right:8px;bottom:6px}}
+
+/* Official RxLogix logo */
+.logo img{display:block;width:auto;height:50px}
+.base6 .logo img{height:64px}
+/* Overview links in the menus */
+.menu-grid .overview6{grid-column:1/-1;width:auto;justify-self:start;color:var(--rust);font-weight:650}
+.menu-grid>.overview6{margin-top:-14px}
+@media(max-width:760px){.bar .logo img{height:40px}.menu-grid>.overview6{margin-top:0}}

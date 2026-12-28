@@ -1,8 +1,8 @@
-# RxLogix homepage concept
+# RxLogix website concept
 
-A homepage design prototype for a contest. It is not the official RxLogix website.
+A website prototype for a contest. It is not the official RxLogix website.
 
-- `index.html` is the chosen design, V6.
+- `index.html` is the homepage of the chosen design, V6. It links to seven more pages: Platform, PV Case Management, PV Reports, PV Signal, PVOne.AI, Solutions and Request a Demo.
 - `compare.html` shows all six versions side by side.
 
 Cases, dates and counts are fictional. The demo form does not save or send anything. The people and places shown are not RxLogix staff, customers or offices.
@@ -11,5 +11,6 @@ Cases, dates and counts are fictional. The demo form does not save or send anyth
 
 - Photos from [Unsplash](https://unsplash.com/license): Vitaly Gariev, Amari Shutters, Dalila Moreira, Elio Elio, National Cancer Institute, National Institute of Allergy and Infectious Diseases, Nathan Rimoux, David Schultz and Cai Fang.
 - Video from [Pexels](https://www.pexels.com/license/).
-- The red blood cell image was generated with ChatGPT. The report image was made for this prototype.
+- The red blood cell image was generated with ChatGPT. The report images were made for this prototype.
+- The RxLogix logo comes from [rxlogix.com](https://rxlogix.com/) and belongs to RxLogix.
 - Icons by [Lucide](https://lucide.dev). Font licenses are in `fonts/`.

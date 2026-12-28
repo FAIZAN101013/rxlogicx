@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RxLogix V4 | Photo gallery</title>
+<title>RxLogix | Drug safety software</title>
 <meta name="description" content="Explore RxLogix software for safety case management, reporting and signal detection.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta property="og:title" content="RxLogix | Drug safety software"><meta property="og:description" content="Manage safety cases, prepare reports and detect signals."><meta property="og:image" content="pipette.webp">
 
-<link rel="stylesheet" href="style.css">
-<script defer src="icons.js"></script><script defer src="home.js"></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="services.css">
+<script defer src="icons.js"></script><script defer src="icons6.js"></script><script defer src="services.js"></script>
 <link rel="stylesheet" href="v2.css">
 <script defer src="v2.js"></script>
 <link rel="stylesheet" href="concepts.css"><script defer src="concepts.js"></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="sections.css"><script defer src="sections.js"></script><link rel="stylesheet" href="features.css"><script defer src="features.js"></script><link rel="stylesheet" href="refine4.css"></head>
@@ -34,16 +34,16 @@
 <main id="main" data-design="4">
 <section class="journal wrap"><div class="cover" data-enter>
 <h1>You discover medicines.<br>We power <span class="term">drug safety<span>.</span></span></h1>
-<div><p>RxLogix drug safety software lets your team reuse case details in reports and signal reviews.</p><div class="actions"><a class="cta" href="#platform">Explore the Platform<i data-i="arrow-right"></i></a>
+<div><p>With RxLogix, your drug safety team carries case details straight into reports and signal reviews.</p><div class="actions"><button class="cta" data-open="modules">Explore the Platform<i data-i="arrow-right"></i></button>
 <button class="film" data-open="film"><i data-i="circle-play"></i>Watch Film</button></div></div></div>
-<div class="gallery" aria-label="Product shortcuts">
+<div class="gallery" role="group" aria-label="Product shortcuts">
 <button data-open="m0"><img src="pipette.webp" alt=""><span>Manage cases<small>PV Case Management</small></span><i data-i="arrow-up-right"></i></button>
-<button data-open="m4"><img src="facade.webp" alt=""><span>Prepare reports<small>PV Reports</small></span><i data-i="arrow-up-right"></i></button>
+<button data-open="m4"><img src="report4.webp" alt=""><span>Prepare reports<small>PV Reports</small></span><i data-i="arrow-up-right"></i></button>
 <button data-open="m9"><img src="science.webp" alt=""><span>Detect signals<small>PV Signal</small></span><i data-i="arrow-up-right"></i></button>
 </div>
 </section>
 <div class="equation wrap">
-<a href="#platform"><b>3</b>Core Products<i data-i="arrow-up-right"></i></a>
+<button data-open="core"><b>3</b>Core Products<i data-i="arrow-up-right"></i></button>
 <button data-open="modules"><b>14</b>Connected Modules<i data-i="arrow-up-right"></i></button>
 <a href="#solutions"><b>8</b>Domains<i data-i="arrow-up-right"></i></a>
 <a href="#ai"><b>1</b>Intelligence Layer<i data-i="arrow-up-right"></i></a>
@@ -54,10 +54,9 @@
 </section>
 <section id="solutions"><div class="wrap block"><h2>Explore by domain</h2><div id="domains"></div></div></section>
 <section id="ai" class="wrap block split">
-<div><h2>Which date belongs in the case?</h2><p>PVOne.AI suggests an event date. Compare it with the original report, then see what the reviewer records.</p><button data-open="demo" class="link">Request a Demo<i data-i="arrow-right"></i></button></div>
+<div><h2>Which date belongs in the case?</h2><p>PVOne.AI suggests an event date. The reviewer checks it against the original report and corrects it.</p><button data-open="demo" class="link">Request a Demo<i data-i="arrow-right"></i></button></div>
 <div class="sheet"><small>Illustrative case review</small><blockquote>“The event began on <mark>12 May</mark>. We received the report on 14 May.”</blockquote><hr>
-<div id="review" aria-live="polite">Suggested event date <strong>14 May</strong></div>
-<button class="link" id="correct">Show reviewer’s decision<i data-i="arrow-right"></i></button></div>
+<dl class="verdict"><div><dt>PVOne.AI suggestion</dt><dd>14 May</dd></div><div><dt>Reviewer’s correction</dt><dd>12 May</dd></div></dl><small>14 May was the date the report arrived.</small></div>
 </section>
 <section class="folio">
 <div class="folioHead"><h2>Case studies</h2><div class="turn"><button aria-label="Previous story" data-page="-1"><i data-i="arrow-right"></i></button><output id="leaf">01 / 02</output><button aria-label="Next story" data-page="1"><i data-i="arrow-right"></i></button></div></div>
@@ -66,7 +65,7 @@
 </section>
 <section class="questions4"><h2>Where does work slow down?</h2><div role="group" aria-label="Choose a workflow issue"><button data-issue="0" aria-pressed="true">Missing case details<i data-i="arrow-right"></i></button><button data-issue="1" aria-pressed="false">Recurring reports<i data-i="arrow-right"></i></button><button data-issue="2" aria-pressed="false">Related safety alerts<i data-i="arrow-right"></i></button></div><article><p id="answer4" aria-live="polite"></p><button id="go4"></button></article></section>
 <section class="environment"><div><img loading="lazy" src="study15.webp" alt="Windows of a modern office building at dusk"></div><h2>Hosting and security</h2><article><p>Explore hosting options before asking how your team would manage access and recover data.</p><a href="https://rxlogix.com/cloud-operations/hosting/">Explore cloud hosting<i data-i="arrow-up-right"></i></a></article></section>
-<section class="extra magazine"><h2>News and webinars</h2><div><a href="https://rxlogix.com/rxlogix-pv-signal-pv-analytics-webinar/"><img loading="lazy" src="study11.webp" alt="Microscope objective"><span>Webinar</span>Signal detection and analytics<i data-i="arrow-up-right"></i></a><a href="https://rxlogix.com/news/"><img loading="lazy" src="study21.webp" alt="Two culture dishes"><span>News</span>Platform deployments<i data-i="arrow-up-right"></i></a><a href="https://rxlogix.com/press-release/"><img loading="lazy" src="study29.webp" alt="Researcher in safety glasses"><span>Press</span>Company announcements<i data-i="arrow-up-right"></i></a></div></section>
+<section class="extra magazine"><h2>News and webinars</h2><div><a href="https://rxlogix.com/rxlogix-pv-signal-pv-analytics-webinar/"><img loading="lazy" src="study28.webp" alt="Researcher working at a lab bench"><span>Webinar</span>Signal detection and analytics<i data-i="arrow-up-right"></i></a><a href="https://rxlogix.com/news/"><img loading="lazy" src="study21.webp" alt="Two culture dishes"><span>News</span>Platform deployments<i data-i="arrow-up-right"></i></a><a href="https://rxlogix.com/press-release/"><img loading="lazy" src="study29.webp" alt="Researcher in safety glasses"><span>Press</span>Company announcements<i data-i="arrow-up-right"></i></a></div></section>
 <section class="dark"><div class="wrap block"><h2>Walk through a safety case</h2><div class="actions"><button data-open="demo" class="cta">Request a Demo<i data-i="arrow-up-right"></i></button><a class="film" href="https://rxlogix.com/webinars/">Browse webinars<i data-i="arrow-up-right"></i></a></div></div></section>
 </main>
 <footer class="wrap"><a class="logo" href="#main"><span>Rx</span>Logix</a><a href="https://rxlogix.com/">Company</a><a href="https://rxlogix.com/webinars/">Webinars</a><button data-open="privacy">Demo privacy</button></footer><div class="credits wrap">Photography via Unsplash <a href="https://unsplash.com/photos/rHfsPolwIgk">National Cancer Institute</a> · <a href="https://unsplash.com/photos/HRLTL6bmeow">Nathan Rimoux</a> · <a href="https://unsplash.com/photos/nNJrCa4REjY">David Schultz</a> · <a href="https://unsplash.com/photos/RIbfirJ7Csg">Cai Fang</a></div>

@@ -94,3 +94,37 @@ main>.numbers>*{gap:8px;font-size:13px;line-height:1.3}
 .lead4 .cta{font-size:13px;padding-inline:8px}
 .lead4 figcaption{display:block}
 }
+/* Shared panels in V4.1's paper and rust */
+body:has(main[data-design="4.1"]){--accent:#a8350c;--film-bg:#25201a;--film-accent:#f2a284}
+main[data-design="4.1"]~dialog{border-radius:0;background:#fffefa;border-top:3px double var(--ink)}
+main[data-design="4.1"]~dialog:has(.film-scene){background:var(--film-bg);border:0}
+#ai .verdict{margin-bottom:20px;border-bottom:1px solid var(--line)}
+#ai .verdict dd{font:500 34px/1.1 newsreader}
+#ai .verdict div:first-child dd{font:italic 400 26px/1.1 newsreader}
+figure img[src="report4.webp"]{object-position:50% 25%}
+#index summary{min-height:44px}
+/* The three tasks, on the first screen */
+.tasks41{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.tasks41 button{justify-content:space-between;padding:12px 24px;text-align:left;font:500 clamp(22px,1.9vw,32px)/1.15 newsreader}
+.tasks41 button:first-child{padding-left:0}
+.tasks41 button:last-child{padding-right:0}
+.tasks41 button+button{border-left:1px solid var(--line)}
+.tasks41 small{font:500 14px/1.4 public-sans;color:var(--rust);margin-top:2px}
+.tasks41 i{color:var(--rust)}
+.tasks41 button:hover{color:var(--rust)}
+@media(min-width:1051px){
+ .lead4{padding:22px 0 16px}
+ .lead4 figure img{height:clamp(320px,min(34vw,48svh),640px)}
+ .lead4 h1{font-size:clamp(52px,min(5.4vw,8.6svh),96px)}
+ .lead4 strong{margin-bottom:16px}
+ .lead4 p{margin:16px 0 20px}
+ .lead4 figcaption{padding-top:12px}
+ main[data-design="4.1"]>.numbers{padding:4px 0}
+}
+@media(max-width:720px){
+ .tasks41{grid-template-columns:1fr}
+ .tasks41 button,.tasks41 button:is(:first-child,:last-child){padding:12px 0}
+ .tasks41 button+button{border-left:0;border-top:1px solid var(--line)}
+ main>.numbers>*{font-size:15px}
+}
+.film-script summary{justify-content:flex-start}

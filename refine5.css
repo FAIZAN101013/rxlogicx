@@ -82,3 +82,26 @@ body.story{--red:#ba390d;--ember:#ff7952;--pale:#edf3fb;--gutter:max(6.5%,(100% 
  .cinema{min-height:auto}
 }
 @media(max-width:380px){.lensChoice button{padding-inline:12px;font-size:14px}}
+/* Shared panels in V5's navy and ember */
+.story{--accent:#ba390d;--film-bg:#020f30;--film-accent:#ff7952}
+.story dialog{border-radius:20px}
+.story .menu-grid h2{font-weight:650}
+/* AI example: two large dates side by side */
+.story #ai .verdict{display:flex;gap:28px 12%;margin-top:24px;border-bottom:1px solid #bfc9da;padding-bottom:20px}
+.story #ai .verdict div{display:block;border:0;padding:0}
+.story #ai .verdict dd{font:550 clamp(32px,3.4vw,56px)/1.25 dm-sans;letter-spacing:-.04em;margin:4px 0 0}
+.story #ai .verdict div:last-child dd{color:var(--red)}
+.story #ai p:first-child{margin-top:0}
+@media(min-width:1161px){
+ /* Keep the 3 × 14 × 8 × 1 row on the first screen */
+ .story .cinema{min-height:min(51vw,calc(100svh - 176px))}
+ .story .opening{padding-block:clamp(20px,2.8svh,40px) clamp(20px,3.4svh,64px)}
+ .story .opening h1{font-size:clamp(56px,min(6.1vw,9.6svh),96px)}
+ .story .shortcuts button{min-height:92px}
+ .story .numbers{padding-block:10px}
+}
+@media(max-width:760px){
+ .story .numbers>*{font-size:15px;line-height:1.3}
+ .story #ai .verdict{justify-content:space-between;gap:12px}
+}
+.story header .bar [aria-expanded=true]{color:#ffab97}
