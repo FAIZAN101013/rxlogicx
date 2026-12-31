@@ -12,5 +12,5 @@ Cases, dates and counts are fictional. The demo form does not save or send anyth
 - Photos from [Unsplash](https://unsplash.com/license): Vitaly Gariev, Amari Shutters, Dalila Moreira, Elio Elio, National Cancer Institute, National Institute of Allergy and Infectious Diseases, Nathan Rimoux, David Schultz and Cai Fang.
 - Video from [Pexels](https://www.pexels.com/license/).
 - The red blood cell image was generated with ChatGPT. The report images were made for this prototype.
-- The RxLogix logo comes from [rxlogix.com](https://rxlogix.com/) and belongs to RxLogix.
+- The RxLogix logo comes from [rxlogix.com](https://rxlogix.com/) and belongs to RxLogix. The customer logos also come from rxlogix.com and belong to their owners.
 - Icons by [Lucide](https://lucide.dev). Font licenses are in `fonts/`.

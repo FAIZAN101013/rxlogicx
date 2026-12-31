@@ -9,8 +9,8 @@
 <meta property="og:title" content="RxLogix | Drug safety software"><meta property="og:description" content="Manage safety cases, prepare reports and detect signals."><meta property="og:image" content="study0.webp">
 
 <link rel="stylesheet" href="style.css?v=46ba6356">
-<link rel="stylesheet" href="type.css?v=45d45c20"><link rel="stylesheet" href="v6.css?v=5d0d7b99">
-<script defer src="icons.js?v=19b47db2"></script><script defer src="icons6.js?v=24b78a98"></script><script defer src="services6.js?v=35a39c3d"></script><script defer src="film6.js?v=e8cec27a"></script><script defer src="v6.js?v=1756aef1"></script></head>
+<link rel="stylesheet" href="type.css?v=45d45c20"><link rel="stylesheet" href="v6.css?v=6c95d1ea">
+<script defer src="icons.js?v=19b47db2"></script><script defer src="icons6.js?v=24b78a98"></script><script defer src="services6.js?v=35a39c3d"></script><script defer src="film6.js?v=e8cec27a"></script><script defer src="v6.js?v=62f45217"></script></head>
 <body class="v6">
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
@@ -46,40 +46,55 @@
 <a href="solutions.html"><b>8</b>Domains<i data-i="arrow-up-right"></i></a>
 <a href="pvone-ai.html"><b>1</b>Intelligence Layer<i data-i="arrow-up-right"></i></a>
 </div>
+<section class="clients6 wrap" aria-labelledby="clients6"><h2 id="clients6">Trusted by pharma, vaccine and device leaders</h2>
+<div class="belt6"><ul>
+<li><img src="client-johnson.webp" width="329" height="64" style="--w:113" alt="Johnson &amp; Johnson"></li>
+<li><img src="client-moderna.webp" width="237" height="54" style="--w:105" alt="Moderna"></li>
+<li><img src="client-organon.webp" width="338" height="53" style="--w:126" alt="Organon"></li>
+<li><img src="client-alexion.webp" width="331" height="52" style="--w:126" alt="Alexion"></li>
+<li><img src="client-jazz.webp" width="338" height="73" style="--w:108" alt="Jazz Pharmaceuticals"></li>
+<li><img src="client-incyte.webp" width="235" height="157" style="--w:61" alt="Incyte"></li>
+<li><img src="client-aptevo.webp" width="320" height="148" style="--w:74" alt="Aptevo Therapeutics"></li>
+<li><img src="client-nobelpharma.webp" width="314" height="86" style="--w:96" alt="Nobelpharma"></li>
+<li><img src="client-propharma.webp" width="329" height="81" style="--w:101" alt="ProPharma Group"></li>
+</ul></div></section>
 <section id="platform" class="dark">
 <div class="wrap block split">
 <div><h2>Follow a safety report</h2>
-<div id="steps" role="group" aria-label="Review stage"></div>
+<div class="progress6"><strong id="progress6"></strong>
+<div id="steps" role="group" aria-label="Review stage"></div></div>
 <div id="story" aria-live="polite"></div>
 <button id="advance" class="cta"></button></div>
 <div class="chart">
-<small>Fictional case series · Reports received</small>
+<small id="view6"></small>
 <output for="month" id="reading"></output>
 <div id="bars" aria-hidden="true"></div>
 <input aria-label="Report month" type="range" min="1" max="12" value="5" id="month">
 <div class="ends"><span>January</span><span>December</span></div>
 <a href="#ai" class="link">Check the event date with PVOne.AI<i data-i="arrow-right"></i></a>
 </div></div></section>
-<section id="ai" class="wrap block split">
-<div><h2>Which date belongs in the case?</h2>
-<p>PVOne.AI suggests a date. A reviewer checks it against the original report before recording the event.</p></div>
-<div>
-<blockquote id="source"></blockquote>
-<div class="check suggested6">PVOne.AI suggestion<strong id="guess"></strong></div>
-<div id="decision"><div class="check">Reviewer’s decision<strong id="date"></strong></div>The event began two days before the report arrived.</div>
+<section id="ai" class="wrap block">
+<h2>Which date belongs in the case?</h2>
+<div class="proof6">
+<figure class="mail6"><figcaption>Fictional email</figcaption>
+<div><i data-i="stethoscope"></i><span><b>Clinic</b><small>To: Drug safety team</small></span><mark id="got6"></mark></div>
+<p id="source"></p></figure>
+<div class="datepair6">
+<div class="offer6"><small>PVOne.AI suggests</small><strong id="guess"></strong><p>The day the report arrived.</p></div>
+<i data-i="arrow-right"></i>
+<div id="decision"><small>The reviewer corrects it</small><strong id="date"></strong><p>The day the event began.</p></div>
+</div></div>
 <a class="link" href="pvone-ai.html">Check this suggestion yourself<i data-i="arrow-right"></i></a>
-</div></section>
+</section>
 <section id="modules"><div class="wrap block">
-<div class="finder"><h2>Find a module</h2><label class="lookup"><i data-i="search"></i><input type="search" id="find6" placeholder="Search 14 modules" aria-label="Search modules"></label></div>
-<div id="tasks6" role="group" aria-label="Filter by task"></div>
-
-<p id="near6" hidden>No exact match. Showing the closest modules.</p><div id="moduleList"></div><p id="empty6" hidden>No matching modules. <button id="reset6">Clear filters</button></p><output id="count6" class="sr6"></output>
+<div class="finder"><h2>14 modules, one platform</h2><p class="key6"><span></span><span></span><span></span>3 core products</p></div>
+<div class="ring6"><a class="ringtag6" href="pvone-ai.html">PVOne.AI<small>Intelligence layer</small></a><div id="moduleList"></div></div><output id="count6" class="sr6"></output>
 </div></section>
 <section id="solutions"><div class="wrap block"><h2>Explore by domain</h2><div id="domains"></div></div></section>
-<section class="wrap block split feature">
+<section class="wrap block"><div class="feature">
 <img loading="lazy" src="study1.webp" alt="Two researchers working together">
-<div><small>Case study</small><h2>How one team changed case intake</h2><p>A biopharmaceutical company replaced its reporting system and automated intake from several sources.</p>
-<a class="link" href="https://rxlogix.com/leading-biopharmaceutical-company-goes-live-on-rxlogix-pv-case-management-for-case-processing-automation/">Read the case study<i data-i="arrow-up-right"></i></a></div>
+<div><small>Case study</small><h2>How one team changed case intake</h2><p class="big6"><b>125+</b>users on PV Case Management</p>
+<a class="link" href="https://rxlogix.com/leading-biopharmaceutical-company-goes-live-on-rxlogix-pv-case-management-for-case-processing-automation/">Read the case study<i data-i="arrow-up-right"></i></a></div></div>
 </section>
 <section class="wrap block resources">
 <h2>More from RxLogix</h2><div class="reading6">
@@ -87,7 +102,7 @@
 <a href="https://rxlogix.com/cloud-operations/hosting/"><div><img loading="lazy" src="study15.webp" alt=""></div><small>Cloud operations</small><strong>Hosting and security<i data-i="arrow-up-right"></i></strong></a>
 <a href="https://rxlogix.com/news/"><div><img loading="lazy" src="study28.webp" alt=""></div><small>Newsroom</small><strong>Company news<i data-i="arrow-up-right"></i></strong></a>
 </div></section>
-<section class="dark"><div class="wrap block ends"><h2>See your workflow in a demo</h2><a class="cta" href="request-a-demo.html">Request a Demo<i data-i="arrow-up-right"></i></a></div></section>
+<section class="dark close6"><canvas id="dots6" aria-hidden="true"></canvas><div class="wrap"><h2>See your workflow in a demo</h2><a class="cta" href="request-a-demo.html">Request a Demo<i data-i="arrow-up-right"></i></a></div></section>
 </main><footer class="base6"><div class="wrap">
 <div class="footgrid"><div><a href="#main" class="logo" aria-label="RxLogix home"><img src="rxlogix-logo-white.png" width="197" height="87" alt=""></a><p>Drug safety software for case management, reporting and signal review.</p></div>
 <div><strong>Platform</strong><a href="platform.html">Platform overview</a><a href="platform.html#modules">All modules</a><a href="solutions.html">Solutions</a><a href="pvone-ai.html">PVOne.AI</a></div>
